@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>جبسوم بورد الرياض - ديكور وتشطيبات احترافية</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
@@ -20,49 +20,57 @@
     }
   </script>
   <style>
-    /* ========== BASE STYLES ========== */
-    *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-    body{font-family:'Tajawal',sans-serif;background:#08080c;color:#ececee;overflow-x:hidden;font-weight:500}
+    /* ========== BASE ========== */
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+    body{font-family:'Tajawal',sans-serif;background:#08080c;color:#ececee;overflow-x:hidden;font-weight:600;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 
-    ::-webkit-scrollbar{width:6px}
+    ::-webkit-scrollbar{width:5px;height:3px}
     ::-webkit-scrollbar-track{background:#0f0f15}
     ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#f0ad28,#d4911e);border-radius:3px}
+    .no-scrollbar::-webkit-scrollbar{display:none}
+    .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
 
-    /* ========== NAVIGATION ========== */
+    /* ========== NAV ========== */
     .nav-glass{background:transparent;transition:all .4s ease}
-    .nav-scrolled{background:rgba(8,8,12,.92)!important;backdrop-filter:blur(24px) saturate(1.4);border-bottom:1px solid rgba(240,173,40,.08);box-shadow:0 8px 32px rgba(0,0,0,.5)}
+    .nav-scrolled{background:rgba(8,8,12,.95)!important;backdrop-filter:blur(24px) saturate(1.4);border-bottom:1px solid rgba(240,173,40,.08);box-shadow:0 4px 20px rgba(0,0,0,.5)}
 
-    /* ========== HERO SECTION ========== */
-    .hero-section{position:relative;min-height:100vh;overflow:hidden}
+    /* ========== HERO ========== */
+    .hero-section{position:relative;min-height:100dvh;overflow:hidden}
     .hero-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 40%,rgba(240,173,40,.06),transparent 60%),radial-gradient(ellipse 50% 50% at 20% 80%,rgba(240,173,40,.04),transparent 50%)}
     .hero-mesh{position:absolute;inset:0;background-image:linear-gradient(rgba(240,173,40,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(240,173,40,.03) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 70% 70% at center,black 30%,transparent 70%)}
     @keyframes heroGlow{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:.7;transform:scale(1.05)}}
     .hero-orb{position:absolute;border-radius:50%;filter:blur(80px);animation:heroGlow 8s ease-in-out infinite}
-
     .particle{position:absolute;border-radius:50%;opacity:0;animation:floatUp linear infinite}
     @keyframes floatUp{0%{opacity:0;transform:translateY(0) scale(0)}15%{opacity:.6}85%{opacity:.15}100%{opacity:0;transform:translateY(-500px) scale(1)}}
 
-    .reveal{opacity:0;transform:translateY(50px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+    /* ========== REVEAL ========== */
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
     .reveal.active{opacity:1;transform:translateY(0)}
-    .reveal-r{opacity:0;transform:translateX(-60px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+    .reveal-r{opacity:0;transform:translateX(-40px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
     .reveal-r.active{opacity:1;transform:translateX(0)}
-    .reveal-l{opacity:0;transform:translateX(60px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+    .reveal-l{opacity:0;transform:translateX(40px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
     .reveal-l.active{opacity:1;transform:translateX(0)}
 
-    /* ========== WORK ITEMS ========== */
+    /* ========== WORK CARDS ========== */
     .work-card{position:relative;border-radius:16px;overflow:hidden;transition:all .5s cubic-bezier(.22,1,.36,1);border:1px solid rgba(255,255,255,.04)}
-    .work-card:hover{transform:translateY(-10px) scale(1.01);border-color:rgba(240,173,40,.2);box-shadow:0 30px 60px -15px rgba(0,0,0,.6),0 0 40px rgba(240,173,40,.08)}
+    .work-card:hover{transform:translateY(-6px) scale(1.01);border-color:rgba(240,173,40,.2);box-shadow:0 30px 60px -15px rgba(0,0,0,.6),0 0 40px rgba(240,173,40,.08)}
     .work-card .card-img{transition:transform .7s cubic-bezier(.22,1,.36,1)}
-    .work-card:hover .card-img{transform:scale(1.1)}
-    .work-card .card-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,8,12,.95) 0%,rgba(8,8,12,.4) 40%,transparent 70%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;transition:all .4s ease}
-    .work-card .card-tag{opacity:0;transform:translateY(10px);transition:all .4s ease .05s}
+    .work-card:hover .card-img{transform:scale(1.08)}
+    .work-card .card-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,8,12,.95) 0%,rgba(8,8,12,.4) 50%,transparent 80%);display:flex;flex-direction:column;justify-content:flex-end;padding:14px;transition:all .4s ease}
+    .work-card .card-tag{opacity:1;transform:translateY(0);transition:all .4s ease}
     .work-card .card-title{transition:all .4s ease}
-    .work-card:hover .card-tag{opacity:1;transform:translateY(0)}
-    .work-card:hover .card-title{transform:translateY(-4px)}
+    @media(min-width:768px){
+      .work-card .card-overlay{padding:24px}
+      .work-card .card-tag{opacity:0;transform:translateY(10px)}
+      .work-card:hover .card-tag{opacity:1;transform:translateY(0)}
+      .work-card:hover .card-title{transform:translateY(-4px)}
+    }
     .card-shine{position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.04),transparent);transition:left .6s ease;pointer-events:none}
     .work-card:hover .card-shine{left:140%}
 
-    .filter-btn{position:relative;transition:all .3s ease;border:1px solid transparent}
+    /* ========== FILTER ========== */
+    .filter-btn{position:relative;transition:all .3s ease;border:1px solid transparent;flex-shrink:0}
     .filter-btn:hover{color:#f5c24e;background:rgba(240,173,40,.06)}
     .filter-btn.active{color:#f0ad28;background:rgba(240,173,40,.1);border-color:rgba(240,173,40,.25)}
     .work-item{transition:all .5s cubic-bezier(.22,1,.36,1)}
@@ -70,7 +78,8 @@
     .work-item.show{opacity:1;transform:scale(1);position:relative;pointer-events:all}
 
     /* ========== SERVICE CARDS ========== */
-    .svc-card{background:linear-gradient(145deg,rgba(26,26,36,.8),rgba(15,15,21,.9));border:1px solid rgba(255,255,255,.04);border-radius:20px;padding:32px;transition:all .4s ease;position:relative;overflow:hidden}
+    .svc-card{background:linear-gradient(145deg,rgba(26,26,36,.8),rgba(15,15,21,.9));border:1px solid rgba(255,255,255,.04);border-radius:20px;padding:20px;transition:all .4s ease;position:relative;overflow:hidden}
+    @media(min-width:640px){.svc-card{padding:32px}}
     .svc-card::before{content:'';position:absolute;top:0;right:0;width:100px;height:100px;background:radial-gradient(circle,rgba(240,173,40,.06),transparent 70%);transition:all .5s ease}
     .svc-card:hover{border-color:rgba(240,173,40,.15);transform:translateY(-4px);box-shadow:0 20px 40px -10px rgba(0,0,0,.4)}
     .svc-card:hover::before{width:200px;height:200px}
@@ -78,11 +87,11 @@
     .svc-icon{transition:all .5s cubic-bezier(.22,1,.36,1)}
 
     /* ========== BUTTONS ========== */
-    .cta-gold{position:relative;overflow:hidden;background:linear-gradient(135deg,#f0ad28,#d4911e);color:#08080c;font-weight:700;border-radius:12px;transition:all .3s ease;box-shadow:0 4px 15px rgba(240,173,40,.25)}
+    .cta-gold{position:relative;overflow:hidden;background:linear-gradient(135deg,#f0ad28,#d4911e);color:#08080c;font-weight:700;border-radius:12px;transition:all .3s ease;box-shadow:0 4px 15px rgba(240,173,40,.25);display:inline-flex;align-items:center;justify-content:center}
     .cta-gold:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(240,173,40,.4)}
     .cta-gold::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transition:left .5s ease}
     .cta-gold:hover::after{left:100%}
-    .cta-outline{border:1.5px solid rgba(255,255,255,.12);border-radius:12px;transition:all .3s ease}
+    .cta-outline{border:1.5px solid rgba(255,255,255,.12);border-radius:12px;transition:all .3s ease;display:inline-flex;align-items:center;justify-content:center}
     .cta-outline:hover{border-color:rgba(240,173,40,.4);color:#f5c24e;background:rgba(240,173,40,.05)}
 
     .stat-card{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.04);border-radius:16px;background:rgba(15,15,21,.6);backdrop-filter:blur(10px)}
@@ -90,74 +99,15 @@
     .stat-card:hover::after{width:100%}
 
     .dot-pattern{background-image:radial-gradient(rgba(240,173,40,.06) 1px,transparent 1px);background-size:24px 24px}
+    .gold-bar{width:40px;height:3px;border-radius:2px;background:linear-gradient(90deg,#f0ad28,#f5c24e)}
 
-    /* ========== MOBILE DRAWER ========== */
+    /* ========== DRAWER ========== */
     .mobile-drawer{transform:translateX(100%);transition:transform .45s cubic-bezier(.22,1,.36,1)}
     .mobile-drawer.open{transform:translateX(0)}
 
-    /* ========== FLOATING ACTIONS (MODIFIED TO PERFECT ROUND) ========== */
-    .floating-actions {
-      position: fixed;
-      bottom: 24px;
-      left: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      z-index: 50;
-    }
-    .float-btn {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%; /* دائرية بالكامل */
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all .3s cubic-bezier(.22,1,.36,1);
-    }
-    .float-btn:hover {
-      transform: translateY(-5px) scale(1.08);
-    }
-    
-    /* Call Button Shadow & Pulse */
-    .call-float {
-      background-color: #3B82F6;
-      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.6), 0 0 0 0 rgba(59, 130, 246, 0.4);
-      animation: callPulse 2.5s infinite;
-    }
-    @keyframes callPulse {
-      0% { box-shadow: 0 10px 25px rgba(59, 130, 246, 0.6), 0 0 0 0 rgba(59, 130, 246, 0.4); }
-      70% { box-shadow: 0 10px 25px rgba(59, 130, 246, 0.6), 0 0 0 15px rgba(59, 130, 246, 0); }
-      100% { box-shadow: 0 10px 25px rgba(59, 130, 246, 0.6), 0 0 0 0 rgba(59, 130, 246, 0); }
-    }
-
-    /* WhatsApp Button Shadow & Pulse */
-    .wa-float {
-      background-color: #25D366;
-      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.6), 0 0 0 0 rgba(37, 211, 102, 0.4);
-      animation: waPulse 2.5s infinite;
-    }
-    @keyframes waPulse {
-      0% { box-shadow: 0 10px 25px rgba(37, 211, 102, 0.6), 0 0 0 0 rgba(37, 211, 102, 0.4); }
-      70% { box-shadow: 0 10px 25px rgba(37, 211, 102, 0.6), 0 0 0 15px rgba(37, 211, 102, 0); }
-      100% { box-shadow: 0 10px 25px rgba(37, 211, 102, 0.6), 0 0 0 0 rgba(37, 211, 102, 0); }
-    }
-
-    /* Media query adjust for very small screens */
-    @media(max-width: 480px) {
-      .floating-actions { bottom: 16px; left: 16px; gap: 12px; }
-      .float-btn { width: 50px; height: 50px; border-radius: 50%; }
-    }
-
-    /* ========== Text visibility enhancement ========== */
-    .text-dark-100,.text-dark-200,.text-dark-300,.text-dark-400,.text-dark-500{ font-weight: 500; }
-    .font-bold{ font-weight: 700; }
-    .font-black{ font-weight: 900; }
-
-    /* ========== TOAST NOTIFICATION ========== */
+    /* ========== TOAST ========== */
     .toast-notif{transform:translateY(80px) scale(.9);opacity:0;transition:all .4s cubic-bezier(.22,1,.36,1)}
     .toast-notif.show{transform:translateY(0) scale(1);opacity:1}
-
-    .gold-bar{width:50px;height:3px;border-radius:2px;background:linear-gradient(90deg,#f0ad28,#f5c24e)}
 
     .field-err{border-color:#ef4444!important}
     .err-text{color:#f87171;font-size:12px;margin-top:4px;display:none}
@@ -166,15 +116,180 @@
     .footer-grad{position:relative}
     .footer-grad::before{content:'';position:absolute;top:-80px;left:0;right:0;height:80px;background:linear-gradient(to bottom,transparent,#08080c)}
 
-    @media(max-width: 768px){ .hero-orb{display:none} }
-    
-    /* ========== RESPONSIVE TYPOGRAPHY & FIXES ========== */
-    @media(max-width: 640px) {
-        .text-4xl{ font-size: 1.85rem !important; line-height: 1.3 !important; }
-        .text-5xl{ font-size: 2.1rem !important; line-height: 1.3 !important; }
-        .text-3xl{ font-size: 1.45rem !important; line-height: 1.3 !important; }
-        .text-lg{ font-size: 0.95rem !important; line-height: 1.7 !important; }
+    /* ========== FLOATING ACTION BUTTONS ========== */
+    .floating-actions{
+      position:fixed;
+      bottom:0;
+      left:0;
+      right:0;
+      z-index:9999;
+      pointer-events:none;
+      padding:0 12px 0 12px;
+      padding-bottom:max(12px,env(safe-area-inset-bottom));
     }
+    .floating-inner{
+      display:flex;
+      gap:10px;
+      pointer-events:all;
+      max-width:180px;
+      margin-left:auto;
+      flex-direction:column-reverse;
+    }
+    @media(min-width:640px){
+      .floating-actions{
+        bottom:28px;
+        left:28px;
+        right:auto;
+        padding:0;
+        padding-bottom:0;
+      }
+      .floating-inner{
+        max-width:none;
+        margin-left:0;
+        flex-direction:column;
+      }
+    }
+
+    .float-btn{
+      width:54px;
+      height:54px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition:all .35s cubic-bezier(.22,1,.36,1);
+      cursor:pointer;
+      text-decoration:none;
+      position:relative;
+      border:none;
+      -webkit-tap-highlight-color:transparent;
+    }
+    @media(min-width:640px){
+      .float-btn{width:58px;height:58px}
+    }
+    .float-btn:hover{transform:translateY(-4px) scale(1.1)}
+    .float-btn:active{transform:scale(.92)}
+
+    .call-float{
+      background:linear-gradient(135deg,#3B82F6,#2563EB);
+      box-shadow:0 4px 20px rgba(59,130,246,.5),0 0 0 0 rgba(59,130,246,.4);
+      animation:callPulse 2.5s ease-out infinite;
+    }
+    @keyframes callPulse{
+      0%{box-shadow:0 4px 20px rgba(59,130,246,.5),0 0 0 0 rgba(59,130,246,.35)}
+      70%{box-shadow:0 4px 20px rgba(59,130,246,.5),0 0 0 14px rgba(59,130,246,0)}
+      100%{box-shadow:0 4px 20px rgba(59,130,246,.5),0 0 0 0 rgba(59,130,246,0)}
+    }
+
+    .wa-float{
+      background:linear-gradient(135deg,#25D366,#128C7E);
+      box-shadow:0 4px 20px rgba(37,211,102,.5),0 0 0 0 rgba(37,211,102,.4);
+      animation:waPulse 2.5s ease-out infinite .3s;
+    }
+    @keyframes waPulse{
+      0%{box-shadow:0 4px 20px rgba(37,211,102,.5),0 0 0 0 rgba(37,211,102,.35)}
+      70%{box-shadow:0 4px 20px rgba(37,211,102,.5),0 0 0 14px rgba(37,211,102,0)}
+      100%{box-shadow:0 4px 20px rgba(37,211,102,.5),0 0 0 0 rgba(37,211,102,0)}
+    }
+
+    /* Tooltip */
+    .float-tooltip{
+      position:absolute;
+      right:calc(100% + 10px);
+      top:50%;
+      transform:translateY(-50%) translateX(8px);
+      background:rgba(15,15,21,.95);
+      backdrop-filter:blur(12px);
+      color:#ececee;
+      font-size:12px;
+      font-weight:600;
+      font-family:'Tajawal',sans-serif;
+      padding:6px 14px;
+      border-radius:10px;
+      white-space:nowrap;
+      opacity:0;
+      pointer-events:none;
+      transition:all .3s ease;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .float-tooltip::after{
+      content:'';
+      position:absolute;
+      left:-4px;
+      top:50%;
+      transform:translateY(-50%) rotate(45deg);
+      width:8px;
+      height:8px;
+      background:rgba(15,15,21,.95);
+      border-left:1px solid rgba(255,255,255,.08);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    @media(max-width:639px){
+      .float-tooltip{
+        right:auto;
+        left:calc(100% + 10px);
+        transform:translateY(-50%) translateX(-8px);
+      }
+      .float-tooltip::after{
+        left:auto;
+        right:-4px;
+        border-left:none;
+        border-bottom:none;
+        border-right:1px solid rgba(255,255,255,.08);
+        border-top:1px solid rgba(255,255,255,.08);
+        transform:translateY(-50%) rotate(-135deg);
+      }
+    }
+    .float-btn:hover .float-tooltip{opacity:1;transform:translateY(-50%) translateX(0)}
+
+    /* ========== RESPONSIVE FIXES ========== */
+    @media(max-width:640px){
+      .text-4xl{font-size:1.75rem!important;line-height:1.3!important}
+      .text-5xl{font-size:2rem!important;line-height:1.25!important}
+      .text-3xl{font-size:1.4rem!important;line-height:1.3!important}
+      .text-lg{font-size:.95rem!important;line-height:1.7!important}
+      .text-base{font-size:.875rem!important}
+      .text-sm{font-size:.8rem!important}
+    }
+    @media(max-width:380px){
+      .text-4xl{font-size:1.55rem!important}
+      .text-5xl{font-size:1.75rem!important}
+    }
+    @media(max-width:768px){
+      .hero-orb{display:none}
+    }
+
+    /* Mobile CTA bar inside drawer */
+    .drawer-cta-row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:16px;
+    }
+    .drawer-cta-row a{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:12px 8px;
+      border-radius:12px;
+      font-size:13px;
+      font-weight:700;
+      text-decoration:none;
+      transition:all .3s ease;
+    }
+    .drawer-cta-row .drawer-wa{
+      background:linear-gradient(135deg,#25D366,#128C7E);
+      color:#fff;
+      box-shadow:0 4px 15px rgba(37,211,102,.3);
+    }
+    .drawer-cta-row .drawer-wa:hover{box-shadow:0 6px 25px rgba(37,211,102,.5);transform:translateY(-2px)}
+    .drawer-cta-row .drawer-call{
+      background:linear-gradient(135deg,#3B82F6,#2563EB);
+      color:#fff;
+      box-shadow:0 4px 15px rgba(59,130,246,.3);
+    }
+    .drawer-cta-row .drawer-call:hover{box-shadow:0 6px 25px rgba(59,130,246,.5);transform:translateY(-2px)}
   </style>
 </head>
 <body>
@@ -182,14 +297,14 @@
   <!-- ========== النافبار ========== -->
   <nav id="navbar" class="nav-glass fixed top-0 left-0 right-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        <a href="#home" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
-            <svg class="w-5 h-5 text-dark-900" fill="currentColor" viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
+      <div class="flex items-center justify-between h-14 sm:h-20">
+        <a href="#home" class="flex items-center gap-2 sm:gap-2.5 group flex-shrink-0">
+          <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+            <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5 text-dark-900" fill="currentColor" viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
           </div>
           <div class="leading-tight">
-            <span class="text-base sm:text-lg font-extrabold text-gold-400">جبسوم بورد</span>
-            <span class="block text-[9px] sm:text-[10px] text-dark-200 tracking-wider">GYPSUM BOARD RIYADH</span>
+            <span class="text-xs sm:text-lg font-extrabold text-gold-400 block">جبسوم بورد الرياض</span>
+            <span class="block text-[7px] sm:text-[10px] text-dark-200 tracking-wider">GYPSUM BOARD RIYADH</span>
           </div>
         </a>
         <div class="hidden lg:flex items-center gap-1">
@@ -200,63 +315,92 @@
           <a href="#contact" class="nav-link text-dark-100 hover:text-gold-400 px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-300 hover:bg-gold-400/5">تواصل معنا</a>
           <a href="tel:+966500000000" class="cta-gold px-6 py-2.5 text-sm mr-3">احصل على عرض سعر</a>
         </div>
-        <button id="menuBtn" class="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5" aria-label="القائمة">
-          <span class="block w-6 h-0.5 bg-gold-400 transition-all duration-300 origin-center"></span>
-          <span class="block w-6 h-0.5 bg-gold-400 transition-all duration-300"></span>
-          <span class="block w-4 h-0.5 bg-gold-400 transition-all duration-300 origin-center"></span>
+        <button id="menuBtn" class="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 flex-shrink-0" aria-label="القائمة">
+          <span class="menu-line block w-6 h-0.5 bg-gold-400 transition-all duration-300 origin-center"></span>
+          <span class="menu-line block w-6 h-0.5 bg-gold-400 transition-all duration-300"></span>
+          <span class="menu-line block w-4 h-0.5 bg-gold-400 transition-all duration-300 origin-center"></span>
         </button>
       </div>
     </div>
   </nav>
 
   <!-- ========== القائمة المتنقلة ========== -->
-  <div id="mobileDrawer" class="mobile-drawer fixed top-0 right-0 w-80 max-w-[85vw] h-full bg-dark-900/98 backdrop-blur-2xl z-[60] border-l border-dark-700/50">
-    <div class="p-6">
-      <div class="flex items-center justify-between mb-10">
-        <span class="text-gold-400 font-bold">القائمة</span>
+  <div id="drawerOverlay" class="fixed inset-0 bg-black/70 z-[55] hidden opacity-0 transition-opacity duration-300 backdrop-blur-sm"></div>
+  <div id="mobileDrawer" class="mobile-drawer fixed top-0 right-0 w-80 max-w-[85vw] h-full bg-dark-900/98 backdrop-blur-2xl z-[60] border-l border-dark-700/50 overflow-y-auto">
+    <div class="p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-8">
+        <span class="text-gold-400 font-bold text-sm">القائمة</span>
         <button id="closeDrawer" class="w-10 h-10 rounded-xl bg-dark-800 flex items-center justify-center hover:bg-dark-700 transition-colors">
           <svg class="w-5 h-5 text-dark-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
       <div class="flex flex-col gap-1">
-        <a href="#home" class="mob-link block px-4 py-3 rounded-xl text-dark-100 hover:text-gold-400 hover:bg-dark-800/80 transition-all font-medium">الرئيسية</a>
-        <a href="#about" class="mob-link block px-4 py-3 rounded-xl text-dark-100 hover:text-gold-400 hover:bg-dark-800/80 transition-all font-medium">من نحن</a>
-        <a href="#works" class="mob-link block px-4 py-3 rounded-xl text-dark-100 hover:text-gold-400 hover:bg-dark-800/80 transition-all font-medium">أعمالنا</a>
-        <a href="#services" class="mob-link block px-4 py-3 rounded-xl text-dark-100 hover:text-gold-400 hover:bg-dark-800/80 transition-all font-medium">خدماتنا</a>
-        <a href="#contact" class="mob-link block px-4 py-3 rounded-xl text-dark-100 hover:text-gold-400 hover:bg-dark-800/80 transition-all font-medium">تواصل معنا</a>
+        <a href="#home" class="mob-link block px-4 py-3 rounded-xl text-dark-100 hover:text-gold-400 hover:bg-dark-800/80 transition-all font-medium text-sm">الرئيسية</a>
+        <a href="#about" class="mob-link block px-4 py-3 rounded-xl text-dark-100 hover:text-gold-400 hover:bg-dark-800/80 transition-all font-medium text-sm">من نحن</a>
+        <a href="#works" class="mob-link block px-4 py-3 rounded-xl text-dark-100 hover:text-gold-400 hover:bg-dark-800/80 transition-all font-medium text-sm">أعمالنا</a>
+        <a href="#services" class="mob-link block px-4 py-3 rounded-xl text-dark-100 hover:text-gold-400 hover:bg-dark-800/80 transition-all font-medium text-sm">خدماتنا</a>
+        <a href="#contact" class="mob-link block px-4 py-3 rounded-xl text-dark-100 hover:text-gold-400 hover:bg-dark-800/80 transition-all font-medium text-sm">تواصل معنا</a>
       </div>
-      <div class="mt-10"><a href="tel:+966500000000" class="cta-gold block text-center py-3 text-sm">احصل على عرض سعر</a></div>
+
+      <!-- أزرار واتساب واتصال داخل القائمة المتنقلة -->
+      <div class="drawer-cta-row">
+        <a href="https://wa.me/966500000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85" class="drawer-wa" target="_blank" rel="noopener">
+          <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          واتساب
+        </a>
+        <a href="tel:+966500000000" class="drawer-call">
+          <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          اتصل الآن
+        </a>
+      </div>
+
+      <div class="mt-5"><a href="tel:+966500000000" class="cta-gold block text-center py-3 text-sm w-full">احصل على عرض سعر</a></div>
     </div>
   </div>
-  <div id="drawerOverlay" class="fixed inset-0 bg-black/70 z-[55] hidden opacity-0 transition-opacity duration-300 backdrop-blur-sm"></div>
+
+  <!-- ========== أزرار واتساب واتصال العائمة ========== -->
+  <div class="floating-actions" id="floatingActions">
+    <div class="floating-inner">
+      <!-- زر واتساب -->
+      <a href="https://wa.me/966500000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85" class="float-btn wa-float" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
+        <span class="float-tooltip">واتساب</span>
+        <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </a>
+      <!-- زر الاتصال -->
+      <a href="tel:+966500000000" class="float-btn call-float" aria-label="اتصل بنا">
+        <span class="float-tooltip">اتصل الآن</span>
+        <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+      </a>
+    </div>
+  </div>
 
   <!-- ========== قسم البطل ========== -->
-  <section id="home" class="hero-section flex items-center">
+  <section id="home" class="hero-section flex items-center pt-16 sm:pt-0">
     <div class="hero-mesh"></div>
     <div class="hero-orb" style="width:500px;height:500px;background:rgba(240,173,40,.08);top:-100px;left:-150px"></div>
     <div class="hero-orb" style="width:400px;height:400px;background:rgba(240,173,40,.05);bottom:-80px;right:-100px;animation-delay:3s"></div>
     <div id="heroParticles" class="absolute inset-0 pointer-events-none"></div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 relative z-10 w-full">
-      <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-32 relative z-10 w-full">
+      <div class="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
         <div>
-          <div class="flex items-center gap-3 mb-6 reveal">
+          <div class="flex items-center gap-3 mb-3 sm:mb-6 reveal">
             <div class="gold-bar"></div>
-            <span class="text-gold-400 text-xs font-semibold tracking-[.2em] uppercase">الأفضل في الرياض</span>
+            <span class="text-gold-400 text-[10px] sm:text-xs font-semibold tracking-[.15em] uppercase">الأفضل في الرياض</span>
           </div>
-          <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-black leading-[1.2] lg:leading-[1.15] mb-6 reveal" style="transition-delay:.1s">
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-black leading-[1.25] lg:leading-[1.15] mb-3 sm:mb-6 reveal" style="transition-delay:.1s">
             نحوّل أفكارك إلى
-            <span class="text-transparent bg-clip-text bg-gradient-to-l from-gold-300 via-gold-400 to-gold-600">واقع مذهل</span>
+            <span class="text-transparent bg-clip-text bg-gradient-to-l from-gold-300 via-gold-400 to-gold-600 block sm:inline">واقع مذهل</span>
           </h1>
-          <p class="text-dark-200 text-base sm:text-lg leading-[1.8] mb-8 max-w-lg reveal" style="transition-delay:.2s">
-            شركة رائدة في مجال الجبس بورد والديكورات الداخلية بالرياض. نقدم حلولاً متكاملة لتشطيبات الأسقف والجدران بأعلى معايير الجودة والاحترافية.
+          <p class="text-dark-200 text-sm sm:text-lg leading-[1.8] mb-5 sm:mb-8 max-w-lg reveal" style="transition-delay:.2s">
+            شركة رائدة في مجال الجبس بورد والديكورات الداخلية بالرياض. نقدم حلولاً متكاملة لتشطيبات الأسقف والجدران بأعلى معايير الجودة.
           </p>
-          <div class="flex flex-wrap gap-4 reveal" style="transition-delay:.3s">
-            <a href="#works" class="cta-gold px-6 sm:px-9 py-3.5 sm:py-4 text-base sm:text-lg inline-flex items-center gap-3">
+          <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 reveal" style="transition-delay:.3s">
+            <a href="#works" class="cta-gold px-6 py-3 sm:py-3.5 text-sm sm:text-base gap-2 w-full sm:w-auto">
               استعرض أعمالنا
-              <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              <svg class="w-4 h-4 rotate-180 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
             </a>
-            <a href="#contact" class="cta-outline text-dark-100 px-6 sm:px-9 py-3.5 sm:py-4 text-base sm:text-lg font-bold">تواصل معنا</a>
+            <a href="#contact" class="cta-outline text-dark-100 px-6 py-3 sm:py-3.5 text-sm sm:text-base font-bold w-full sm:w-auto">تواصل معنا</a>
           </div>
         </div>
         <div class="relative reveal-l hidden lg:block" style="transition-delay:.4s">
@@ -282,22 +426,22 @@
       </div>
 
       <!-- الإحصائيات -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 sm:mt-20 reveal" style="transition-delay:.5s">
-        <div class="stat-card p-5 sm:p-6 text-center">
-          <span class="text-2xl sm:text-3xl font-black text-gold-400 counter" data-target="500">0</span><span class="text-gold-400 text-lg sm:text-xl font-bold">+</span>
-          <p class="text-dark-300 text-xs sm:text-sm mt-2">مشروع منجز</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 mt-10 sm:mt-20 reveal" style="transition-delay:.5s">
+        <div class="stat-card p-3.5 sm:p-6 text-center">
+          <div class="whitespace-nowrap"><span class="text-lg sm:text-3xl font-black text-gold-400 counter" data-target="500">0</span><span class="text-gold-400 text-sm sm:text-xl font-bold">+</span></div>
+          <p class="text-dark-300 text-[10px] sm:text-sm mt-0.5 sm:mt-2">مشروع منجز</p>
         </div>
-        <div class="stat-card p-5 sm:p-6 text-center">
-          <span class="text-2xl sm:text-3xl font-black text-gold-400 counter" data-target="15">0</span><span class="text-gold-400 text-lg sm:text-xl font-bold">+</span>
-          <p class="text-dark-300 text-xs sm:text-sm mt-2">سنة خبرة</p>
+        <div class="stat-card p-3.5 sm:p-6 text-center">
+          <div class="whitespace-nowrap"><span class="text-lg sm:text-3xl font-black text-gold-400 counter" data-target="15">0</span><span class="text-gold-400 text-sm sm:text-xl font-bold">+</span></div>
+          <p class="text-dark-300 text-[10px] sm:text-sm mt-0.5 sm:mt-2">سنة خبرة</p>
         </div>
-        <div class="stat-card p-5 sm:p-6 text-center">
-          <span class="text-2xl sm:text-3xl font-black text-gold-400 counter" data-target="50">0</span><span class="text-gold-400 text-lg sm:text-xl font-bold">+</span>
-          <p class="text-dark-300 text-xs sm:text-sm mt-2">فني متخصص</p>
+        <div class="stat-card p-3.5 sm:p-6 text-center">
+          <div class="whitespace-nowrap"><span class="text-lg sm:text-3xl font-black text-gold-400 counter" data-target="50">0</span><span class="text-gold-400 text-sm sm:text-xl font-bold">+</span></div>
+          <p class="text-dark-300 text-[10px] sm:text-sm mt-0.5 sm:mt-2">فني متخصص</p>
         </div>
-        <div class="stat-card p-5 sm:p-6 text-center">
-          <span class="text-2xl sm:text-3xl font-black text-gold-400 counter" data-target="98">0</span><span class="text-gold-400 text-lg sm:text-xl font-bold">%</span>
-          <p class="text-dark-300 text-xs sm:text-sm mt-2">رضا العملاء</p>
+        <div class="stat-card p-3.5 sm:p-6 text-center">
+          <div class="whitespace-nowrap"><span class="text-lg sm:text-3xl font-black text-gold-400 counter" data-target="98">0</span><span class="text-gold-400 text-sm sm:text-xl font-bold">%</span></div>
+          <p class="text-dark-300 text-[10px] sm:text-sm mt-0.5 sm:mt-2">رضا العملاء</p>
         </div>
       </div>
     </div>
@@ -309,47 +453,47 @@
   </section>
 
   <!-- ========== من نحن ========== -->
-  <section id="about" class="py-20 sm:py-28 relative dot-pattern">
+  <section id="about" class="py-10 sm:py-24 relative dot-pattern">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <div class="relative reveal-r max-w-md mx-auto lg:max-w-none w-full">
-          <div class="absolute -top-4 -right-4 w-full h-full border border-gold-500/15 rounded-2xl"></div>
-          <div class="absolute -bottom-4 -left-4 w-24 h-24 bg-gold-500/10 rounded-2xl blur-2xl"></div>
+      <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+        <div class="relative reveal-r max-w-sm sm:max-w-md mx-auto lg:max-w-none w-full order-last lg:order-first">
+          <div class="absolute -top-3 -right-3 w-full h-full border border-gold-500/15 rounded-2xl"></div>
+          <div class="absolute -bottom-3 -left-3 w-24 h-24 bg-gold-500/10 rounded-2xl blur-2xl"></div>
           <div class="relative rounded-2xl overflow-hidden" style="box-shadow:0 20px 50px rgba(0,0,0,.4)">
-            <img src="./img/ديكور.jpg" alt="فني جبس بورد يعمل" class="w-full h-[350px] sm:h-[450px] object-cover">
+            <img src="./img/ديكور.jpg" alt="فني جبس بورد يعمل" class="w-full h-[240px] sm:h-[420px] object-cover">
             <div class="absolute inset-0 bg-gradient-to-l from-dark-900/50 to-transparent"></div>
           </div>
-          <div class="absolute -bottom-4 -left-4 bg-gradient-to-br from-gold-500 to-gold-600 rounded-2xl p-4 sm:p-6 text-dark-900" style="box-shadow:0 10px 30px rgba(240,173,40,.3)">
-            <span class="text-3xl sm:text-4xl font-black block leading-none">15+</span>
-            <span class="font-bold text-xs sm:text-sm">سنة تميز</span>
+          <div class="absolute -bottom-3 -left-3 bg-gradient-to-br from-gold-500 to-gold-600 rounded-2xl p-3 sm:p-5 text-dark-900" style="box-shadow:0 10px 30px rgba(240,173,40,.3)">
+            <span class="text-2xl sm:text-4xl font-black block leading-none">15+</span>
+            <span class="font-bold text-[10px] sm:text-sm">سنة تميز</span>
           </div>
         </div>
         <div>
-          <div class="flex items-center gap-3 mb-4 reveal">
+          <div class="flex items-center gap-3 mb-3 reveal">
             <div class="gold-bar"></div>
-            <span class="text-gold-400 text-xs font-semibold tracking-[.15em]">تعرف علينا</span>
+            <span class="text-gold-400 text-[10px] sm:text-xs font-semibold tracking-[.15em]">تعرف علينا</span>
           </div>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black mb-6 reveal" style="transition-delay:.1s">
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black mb-3 sm:mb-6 reveal" style="transition-delay:.1s">
             خبرة طويلة في عالم <span class="text-gold-400">الديكور والتشطيبات</span>
           </h2>
-          <p class="text-dark-200 text-sm sm:text-base leading-[1.9] mb-4 reveal" style="transition-delay:.15s">نحن شركة متخصصة في أعمال الجبس بورد والتشطيبات الداخلية في الرياض. نمتلك فريقاً من الفنيين والمهندسين المتخصصين الذين يعملون بشغف لتحويل رؤيتك إلى واقع ملموس.</p>
-          <p class="text-dark-300 text-sm sm:text-base leading-[1.9] mb-6 reveal" style="transition-delay:.2s">من أسقف الجبس بورد المبتكرة إلى الأبواب والديكورات الخشبية، نقدم باقة شاملة من الخدمات التي تلبي جميع احتياجاتك.</p>
-          <div class="grid sm:grid-cols-2 gap-3 sm:gap-4 reveal" style="transition-delay:.25s">
-            <div class="flex items-center gap-3 bg-dark-800/40 rounded-xl px-4 py-3 border border-white/[.03]">
-              <div class="w-9 h-9 rounded-lg bg-gold-500/10 flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div>
+          <p class="text-dark-200 text-sm sm:text-base leading-[1.8] mb-3 sm:mb-4 reveal" style="transition-delay:.15s">نحن شركة متخصصة في أعمال الجبس بورد والتشطيبات الداخلية في الرياض. نمتلك فريقاً من الفنيين والمهندسين المتخصصين.</p>
+          <p class="text-dark-300 text-sm sm:text-base leading-[1.8] mb-5 sm:mb-6 reveal" style="transition-delay:.2s">من أسقف الجبس بورد المبتكرة إلى الأبواب والديكورات الخشبية، نقدم باقة شاملة من الخدمات.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 reveal" style="transition-delay:.25s">
+            <div class="flex items-center gap-2.5 bg-dark-800/40 rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 border border-white/[.03]">
+              <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gold-500/10 flex items-center justify-center flex-shrink-0"><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div>
               <span class="text-dark-100 text-xs sm:text-sm font-medium">مواد عالية الجودة</span>
             </div>
-            <div class="flex items-center gap-3 bg-dark-800/40 rounded-xl px-4 py-3 border border-white/[.03]">
-              <div class="w-9 h-9 rounded-lg bg-gold-500/10 flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div>
+            <div class="flex items-center gap-2.5 bg-dark-800/40 rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 border border-white/[.03]">
+              <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gold-500/10 flex items-center justify-center flex-shrink-0"><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div>
               <span class="text-dark-100 text-xs sm:text-sm font-medium">فنيون معتمدون</span>
             </div>
-            <div class="flex items-center gap-3 bg-dark-800/40 rounded-xl px-4 py-3 border border-white/[.03]">
-              <div class="w-9 h-9 rounded-lg bg-gold-500/10 flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div>
+            <div class="flex items-center gap-2.5 bg-dark-800/40 rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 border border-white/[.03]">
+              <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gold-500/10 flex items-center justify-center flex-shrink-0"><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div>
               <span class="text-dark-100 text-xs sm:text-sm font-medium">أسعار تنافسية</span>
             </div>
-            <div class="flex items-center gap-3 bg-dark-800/40 rounded-xl px-4 py-3 border border-white/[.03]">
-              <div class="w-9 h-9 rounded-lg bg-gold-500/10 flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div>
-              <span class="text-dark-100 text-xs sm:text-sm font-medium">ضمان على جميع الأعمال</span>
+            <div class="flex items-center gap-2.5 bg-dark-800/40 rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 border border-white/[.03]">
+              <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gold-500/10 flex items-center justify-center flex-shrink-0"><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div>
+              <span class="text-dark-100 text-xs sm:text-sm font-medium">ضمان شامل معتمد</span>
             </div>
           </div>
         </div>
@@ -357,363 +501,234 @@
     </div>
   </section>
 
-  <!-- ========== أعمالنا المميزة ========== -->
-  <section id="works" class="py-20 sm:py-28 bg-dark-950 relative">
+  <!-- ========== أعمالنا ========== -->
+  <section id="works" class="py-10 sm:py-24 bg-dark-950 relative">
     <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[800px] h-[1px] bg-gradient-to-r from-transparent via-gold-500/20 to-transparent"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-10 sm:mb-14">
-        <div class="flex items-center justify-center gap-3 mb-4 reveal">
-          <div class="gold-bar"></div>
-          <span class="text-gold-400 text-xs font-semibold tracking-[.15em]">معرض الأعمال</span>
-          <div class="gold-bar"></div>
-        </div>
-        <h2 class="text-2xl sm:text-4xl font-black mb-4 reveal" style="transition-delay:.1s">أعمالنا <span class="text-gold-400">المميزة</span></h2>
-        <p class="text-dark-300 text-sm sm:text-base max-w-2xl mx-auto reveal" style="transition-delay:.15s">اطلع على مجموعة من أعمالنا المتنوعة التي نفذناها بأعلى معايير الجودة والاحترافية</p>
+      <div class="text-center mb-6 sm:mb-14">
+        <div class="flex items-center justify-center gap-3 mb-2 sm:mb-3 reveal"><div class="gold-bar"></div><span class="text-gold-400 text-[10px] sm:text-xs font-semibold tracking-[.15em]">معرض الأعمال</span><div class="gold-bar"></div></div>
+        <h2 class="text-2xl sm:text-4xl font-black mb-2 sm:mb-3 reveal" style="transition-delay:.1s">أعمالنا <span class="text-gold-400">المميزة</span></h2>
+        <p class="text-dark-300 text-xs sm:text-base max-w-2xl mx-auto px-2 reveal" style="transition-delay:.15s">اطلع على مجموعة من أعمالنا المتنوعة التي نفذناها بأعلى معايير الجودة</p>
       </div>
 
-      <!-- أزرار الفلتر المتجاوبة -->
-      <div class="flex flex-wrap justify-center gap-2 mb-10 reveal overflow-x-auto pb-2" style="transition-delay:.2s">
-        <button class="filter-btn active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-dark-100 whitespace-nowrap" data-filter="all">الكل</button>
-        <button class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-dark-300 whitespace-nowrap" data-filter="pvc">أبواب PVC</button>
-        <button class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-dark-300 whitespace-nowrap" data-filter="sandwich">ساندوتش بانل</button>
-        <button class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-dark-300 whitespace-nowrap" data-filter="gypsum">جبس بورد</button>
-        <button class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-dark-300 whitespace-nowrap" data-filter="cement">أسمنت بورد</button>
-        <button class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-dark-300 whitespace-nowrap" data-filter="gypsum-alt">بديل الجبس</button>
-        <button class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-dark-300 whitespace-nowrap" data-filter="wood-alt">بديل الخشب</button>
-        <button class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-dark-300 whitespace-nowrap" data-filter="marble-alt">بديل الرخام</button>
-        <button class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-dark-300 whitespace-nowrap" data-filter="paints">دهانات حائط</button>
-        <button class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-dark-300 whitespace-nowrap" data-filter="wood-decor">ديكور خشبي</button>
+      <div class="flex gap-2 mb-6 sm:mb-8 reveal overflow-x-auto pb-3 px-1 no-scrollbar md:justify-center -mx-4 sm:mx-0" style="transition-delay:.2s">
+        <button class="filter-btn active px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-dark-100 whitespace-nowrap" data-filter="all">الكل</button>
+        <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-dark-300 whitespace-nowrap" data-filter="pvc">أبواب PVC</button>
+        <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-dark-300 whitespace-nowrap" data-filter="sandwich">ساندوتش بانل</button>
+        <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-dark-300 whitespace-nowrap" data-filter="gypsum">جبس بورد</button>
+        <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-dark-300 whitespace-nowrap" data-filter="cement">أسمنت بورد</button>
+        <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-dark-300 whitespace-nowrap" data-filter="gypsum-alt">بديل الجبس</button>
+        <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-dark-300 whitespace-nowrap" data-filter="wood-alt">بديل الخشب</button>
+        <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-dark-300 whitespace-nowrap" data-filter="marble-alt">بديل الرخام</button>
+        <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-dark-300 whitespace-nowrap" data-filter="paints">دهانات</button>
+        <button class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-dark-300 whitespace-nowrap" data-filter="wood-decor">ديكور خشبي</button>
       </div>
 
-      <!-- شبكة الأعمال المتجاوبة -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="worksGrid">
-
-        <!-- أبواب PVC -->
+      <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6" id="worksGrid">
         <div class="work-item show" data-category="pvc">
-          <div class="work-card bg-dark-800">
-            <div class="relative h-64 sm:h-72 overflow-hidden">
-              <img src="./img/babpvc.jpg" alt="باب داخلي أبيض عصري" class="card-img w-full h-full object-cover">
-              <div class="card-shine"></div>
-              <div class="card-overlay">
-                <span class="card-tag text-gold-400 text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-3 py-1 rounded-full self-start w-fit border border-gold-500/20">أبواب PVC</span>
-                <h3 class="card-title text-white font-bold text-base sm:text-lg mt-2">أبواب PVC بيضاء عصرية</h3>
-              </div>
-            </div>
-          </div>
+          <div class="work-card bg-dark-800"><div class="relative h-44 sm:h-72 overflow-hidden"><img src="./img/babpvc.jpg" alt="باب PVC أبيض" class="card-img w-full h-full object-cover"><div class="card-shine"></div><div class="card-overlay"><span class="card-tag text-gold-400 text-[9px] sm:text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full self-start w-fit border border-gold-500/20">أبواب PVC</span><h3 class="card-title text-white font-bold text-xs sm:text-lg mt-1 sm:mt-1.5">أبواب PVC بيضاء عصرية</h3></div></div></div>
         </div>
-
         <div class="work-item show" data-category="pvc">
-          <div class="work-card bg-dark-800">
-            <div class="relative h-64 sm:h-72 overflow-hidden">
-              <img src="./img/babpvc2.jpg" alt="باب داخل أنيق بتصميم حديث" class="card-img w-full h-full object-cover">
-              <div class="card-shine"></div>
-              <div class="card-overlay">
-                <span class="card-tag text-gold-400 text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-3 py-1 rounded-full self-start w-fit border border-gold-500/20">أبواب PVC</span>
-                <h3 class="card-title text-white font-bold text-base sm:text-lg mt-2">أبواب داخلية بتصميم أنيق</h3>
-              </div>
-            </div>
-          </div>
+          <div class="work-card bg-dark-800"><div class="relative h-44 sm:h-72 overflow-hidden"><img src="./img/babpvc2.jpg" alt="باب PVC أنيق" class="card-img w-full h-full object-cover"><div class="card-shine"></div><div class="card-overlay"><span class="card-tag text-gold-400 text-[9px] sm:text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full self-start w-fit border border-gold-500/20">أبواب PVC</span><h3 class="card-title text-white font-bold text-xs sm:text-lg mt-1 sm:mt-1.5">أبواب داخلية أنيقة</h3></div></div></div>
         </div>
-
-        <!-- ساندوتش بانل -->
         <div class="work-item show" data-category="sandwich">
-          <div class="work-card bg-dark-800">
-            <div class="relative h-64 sm:h-72 overflow-hidden">
-              <img src="./img/sandawichpanel.jpg" alt="سقف معدني معزول ساندوتش بانل" class="card-img w-full h-full object-cover">
-              <div class="card-shine"></div>
-              <div class="card-overlay">
-                <span class="card-tag text-gold-400 text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-3 py-1 rounded-full self-start w-fit border border-gold-500/20">ساندوتش بانل</span>
-                <h3 class="card-title text-white font-bold text-base sm:text-lg mt-2">أسقف ساندوتش بانل معزولة</h3>
-              </div>
-            </div>
-          </div>
+          <div class="work-card bg-dark-800"><div class="relative h-44 sm:h-72 overflow-hidden"><img src="./img/sandawichpanel.jpg" alt="ساندوتش بانل" class="card-img w-full h-full object-cover"><div class="card-shine"></div><div class="card-overlay"><span class="card-tag text-gold-400 text-[9px] sm:text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full self-start w-fit border border-gold-500/20">ساندوتش بانل</span><h3 class="card-title text-white font-bold text-xs sm:text-lg mt-1 sm:mt-1.5">أسقف ساندوتش بانل معزولة</h3></div></div></div>
         </div>
-
-        <!-- جبس بورد -->
         <div class="work-item show" data-category="gypsum">
-          <div class="work-card bg-dark-800">
-            <div class="relative h-64 sm:h-72 overflow-hidden">
-              <img src="./img/gebsboard1.jpg" alt="سقف جبس بورد مستعار مزخرف بإضاءة مخفية" class="card-img w-full h-full object-cover">
-              <div class="card-shine"></div>
-              <div class="card-overlay">
-                <span class="card-tag text-gold-400 text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-3 py-1 rounded-full self-start w-fit border border-gold-500/20">جبس بورد</span>
-                <h3 class="card-title text-white font-bold text-base sm:text-lg mt-2">سقف جبس بورد بإضاءة مخفية</h3>
-              </div>
-            </div>
-          </div>
+          <div class="work-card bg-dark-800"><div class="relative h-44 sm:h-72 overflow-hidden"><img src="./img/gebsboard1.jpg" alt="جبس بورد" class="card-img w-full h-full object-cover"><div class="card-shine"></div><div class="card-overlay"><span class="card-tag text-gold-400 text-[9px] sm:text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full self-start w-fit border border-gold-500/20">جبس بورد</span><h3 class="card-title text-white font-bold text-xs sm:text-lg mt-1 sm:mt-1.5">سقف جبس بورد بإضاءة مخفية</h3></div></div></div>
         </div>
-
         <div class="work-item show" data-category="gypsum">
-          <div class="work-card bg-dark-800">
-            <div class="relative h-64 sm:h-72 overflow-hidden">
-              <img src="./img/gebsround.jpg" alt="سقف جبس بورد مزخرف بشكل دائري" class="card-img w-full h-full object-cover">
-              <div class="card-shine"></div>
-              <div class="card-overlay">
-                <span class="card-tag text-gold-400 text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-3 py-1 rounded-full self-start w-fit border border-gold-500/20">جبس بورد</span>
-                <h3 class="card-title text-white font-bold text-base sm:text-lg mt-2">سقف جبس بورد مزخرف دائري</h3>
-              </div>
-            </div>
-          </div>
+          <div class="work-card bg-dark-800"><div class="relative h-44 sm:h-72 overflow-hidden"><img src="./img/gebsround.jpg" alt="جبس بورد دائري" class="card-img w-full h-full object-cover"><div class="card-shine"></div><div class="card-overlay"><span class="card-tag text-gold-400 text-[9px] sm:text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full self-start w-fit border border-gold-500/20">جبس بورد</span><h3 class="card-title text-white font-bold text-xs sm:text-lg mt-1 sm:mt-1.5">سقف جبس بورد مزخرف دائري</h3></div></div></div>
         </div>
-
-        <!-- أسمنت بورد -->
         <div class="work-item show" data-category="cement">
-          <div class="work-card bg-dark-800">
-            <div class="relative h-64 sm:h-72 overflow-hidden">
-              <img src="./img/asmantboard.jpg" alt="واجهة مبنى خارجية بأسمنت بورد" class="card-img w-full h-full object-cover">
-              <div class="card-shine"></div>
-              <div class="card-overlay">
-                <span class="card-tag text-gold-400 text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-3 py-1 rounded-full self-start w-fit border border-gold-500/20">أسمنت بورد</span>
-                <h3 class="card-title text-white font-bold text-base sm:text-lg mt-2">واجهات أسمنت بورد خارجية</h3>
-              </div>
-            </div>
-          </div>
+          <div class="work-card bg-dark-800"><div class="relative h-44 sm:h-72 overflow-hidden"><img src="./img/asmantboard.jpg" alt="أسمنت بورد" class="card-img w-full h-full object-cover"><div class="card-shine"></div><div class="card-overlay"><span class="card-tag text-gold-400 text-[9px] sm:text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full self-start w-fit border border-gold-500/20">أسمنت بورد</span><h3 class="card-title text-white font-bold text-xs sm:text-lg mt-1 sm:mt-1.5">واجهات أسمنت بورد خارجية</h3></div></div></div>
         </div>
-
-        <!-- بديل الجبس -->
         <div class="work-item show" data-category="gypsum-alt">
-          <div class="work-card bg-dark-800">
-            <div class="relative h-64 sm:h-72 overflow-hidden">
-              <img src="./img/alwahpvc2.jpg" alt="ألواح سقف PVC بديلة عن الجبس في حمام" class="card-img w-full h-full object-cover">
-              <div class="card-shine"></div>
-              <div class="card-overlay">
-                <span class="card-tag text-gold-400 text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-3 py-1 rounded-full self-start w-fit border border-gold-500/20">بديل الجبس</span>
-                <h3 class="card-title text-white font-bold text-base sm:text-lg mt-2">ألواح PVC سقفية بديلة عن الجبس</h3>
-              </div>
-            </div>
-          </div>
+          <div class="work-card bg-dark-800"><div class="relative h-44 sm:h-72 overflow-hidden"><img src="./img/alwahpvc2.jpg" alt="بديل الجبس" class="card-img w-full h-full object-cover"><div class="card-shine"></div><div class="card-overlay"><span class="card-tag text-gold-400 text-[9px] sm:text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full self-start w-fit border border-gold-500/20">بديل الجبس</span><h3 class="card-title text-white font-bold text-xs sm:text-lg mt-1 sm:mt-1.5">ألواح PVC سقفية</h3></div></div></div>
         </div>
-
-        <!-- بديل الخشب -->
         <div class="work-item show" data-category="wood-alt">
-          <div class="work-card bg-dark-800">
-            <div class="relative h-64 sm:h-72 overflow-hidden">
-              <img src="./img/بديل الخشب 2.jpg" alt="ألواح بديلة للخشب" class="card-img w-full h-full object-cover">
-              <div class="card-shine"></div>
-              <div class="card-overlay">
-                <span class="card-tag text-gold-400 text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-3 py-1 rounded-full self-start w-fit border border-gold-500/20">بديل الخشب</span>
-                <h3 class="card-title text-white font-bold text-base sm:text-lg mt-2">تكسية ألواح بديلة الخشب</h3>
-              </div>
-            </div>
-          </div>
+          <div class="work-card bg-dark-800"><div class="relative h-44 sm:h-72 overflow-hidden"><img src="./img/بديل الخشب 2.jpg" alt="بديل الخشب" class="card-img w-full h-full object-cover"><div class="card-shine"></div><div class="card-overlay"><span class="card-tag text-gold-400 text-[9px] sm:text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full self-start w-fit border border-gold-500/20">بديل الخشب</span><h3 class="card-title text-white font-bold text-xs sm:text-lg mt-1 sm:mt-1.5">تكسية ألواح بديلة الخشب</h3></div></div></div>
         </div>
-
-        <!-- بديل الرخام -->
         <div class="work-item show" data-category="marble-alt">
-          <div class="work-card bg-dark-800">
-            <div class="relative h-64 sm:h-72 overflow-hidden">
-              <img src="./img/بديل رخام 2.jpg" alt="سطح مطبخ من الكوارتز بديل الرخام" class="card-img w-full h-full object-cover">
-              <div class="card-shine"></div>
-              <div class="card-overlay">
-                <span class="card-tag text-gold-400 text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-3 py-1 rounded-full self-start w-fit border border-gold-500/20">بديل الرخام</span>
-                <h3 class="card-title text-white font-bold text-base sm:text-lg mt-2">أسطح كوارتز بديلة عن الرخام</h3>
-              </div>
-            </div>
-          </div>
+          <div class="work-card bg-dark-800"><div class="relative h-44 sm:h-72 overflow-hidden"><img src="./img/بديل رخام 2.jpg" alt="بديل الرخام" class="card-img w-full h-full object-cover"><div class="card-shine"></div><div class="card-overlay"><span class="card-tag text-gold-400 text-[9px] sm:text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full self-start w-fit border border-gold-500/20">بديل الرخام</span><h3 class="card-title text-white font-bold text-xs sm:text-lg mt-1 sm:mt-1.5">أسطح كوارتز بديلة عن الرخام</h3></div></div></div>
         </div>
-
         <div class="work-item show" data-category="marble-alt">
-          <div class="work-card bg-dark-800">
-            <div class="relative h-64 sm:h-72 overflow-hidden">
-              <img src="./img/بديل رخام.png" alt="بلاط بورسلين بتأثير الرخام على الأرضية" class="card-img w-full h-full object-cover">
-              <div class="card-shine"></div>
-              <div class="card-overlay">
-                <span class="card-tag text-gold-400 text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-3 py-1 rounded-full self-start w-fit border border-gold-500/20">بديل الرخام</span>
-                <h3 class="card-title text-white font-bold text-base sm:text-lg mt-2">بورسلين بتأثير الرخام</h3>
-              </div>
-            </div>
-          </div>
+          <div class="work-card bg-dark-800"><div class="relative h-44 sm:h-72 overflow-hidden"><img src="./img/بديل رخام.png" alt="بورسلين رخام" class="card-img w-full h-full object-cover"><div class="card-shine"></div><div class="card-overlay"><span class="card-tag text-gold-400 text-[9px] sm:text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full self-start w-fit border border-gold-500/20">بديل الرخام</span><h3 class="card-title text-white font-bold text-xs sm:text-lg mt-1 sm:mt-1.5">بورسلين بتأثير الرخام</h3></div></div></div>
         </div>
-
-        <!-- دهانات حائط -->
         <div class="work-item show" data-category="paints">
-          <div class="work-card bg-dark-800">
-            <div class="relative h-64 sm:h-72 overflow-hidden">
-              <img src="./img/dehan.jpg" alt="جدار مدهون بتقنية الـ texture" class="card-img w-full h-full object-cover">
-              <div class="card-shine"></div>
-              <div class="card-overlay">
-                <span class="card-tag text-gold-400 text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-3 py-1 rounded-full self-start w-fit border border-gold-500/20">دهانات حائط</span>
-                <h3 class="card-title text-white font-bold text-base sm:text-lg mt-2">دهانات ملمسية ديكورية</h3>
-              </div>
-            </div>
-          </div>
+          <div class="work-card bg-dark-800"><div class="relative h-44 sm:h-72 overflow-hidden"><img src="./img/dehan.jpg" alt="دهانات" class="card-img w-full h-full object-cover"><div class="card-shine"></div><div class="card-overlay"><span class="card-tag text-gold-400 text-[9px] sm:text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full self-start w-fit border border-gold-500/20">دهانات حائط</span><h3 class="card-title text-white font-bold text-xs sm:text-lg mt-1 sm:mt-1.5">دهانات ملمسية ديكورية</h3></div></div></div>
         </div>
-
         <div class="work-item show" data-category="paints">
-          <div class="work-card bg-dark-800">
-            <div class="relative h-64 sm:h-72 overflow-hidden">
-              <img src="./img/dehan2.jpg" alt="جدار مدهون بألوان جرادئة أنيقة" class="card-img w-full h-full object-cover">
-              <div class="card-shine"></div>
-              <div class="card-overlay">
-                <span class="card-tag text-gold-400 text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-3 py-1 rounded-full self-start w-fit border border-gold-500/20">دهانات حائط</span>
-                <h3 class="card-title text-white font-bold text-base sm:text-lg mt-2">دهانات جرادئة عصرية</h3>
-              </div>
-            </div>
-          </div>
+          <div class="work-card bg-dark-800"><div class="relative h-44 sm:h-72 overflow-hidden"><img src="./img/dehan2.jpg" alt="دهانات جرادئة" class="card-img w-full h-full object-cover"><div class="card-shine"></div><div class="card-overlay"><span class="card-tag text-gold-400 text-[9px] sm:text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full self-start w-fit border border-gold-500/20">دهانات حائط</span><h3 class="card-title text-white font-bold text-xs sm:text-lg mt-1 sm:mt-1.5">دهانات جرادئة عصرية</h3></div></div></div>
         </div>
-
-        <!-- ديكور خشبي -->
         <div class="work-item show" data-category="wood-decor">
-          <div class="work-card bg-dark-800">
-            <div class="relative h-64 sm:h-72 overflow-hidden">
-              <img src="./img/بديل خشب.jpg" alt="تكسية جدار خشبي في غرفة جلوس" class="card-img w-full h-full object-cover">
-              <div class="card-shine"></div>
-              <div class="card-overlay">
-                <span class="card-tag text-gold-400 text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-3 py-1 rounded-full self-start w-fit border border-gold-500/20">ديكور خشبي</span>
-                <h3 class="card-title text-white font-bold text-base sm:text-lg mt-2">تكسية جدران خشبية فاخرة</h3>
-              </div>
-            </div>
-          </div>
+          <div class="work-card bg-dark-800"><div class="relative h-44 sm:h-72 overflow-hidden"><img src="./img/بديل خشب.jpg" alt="ديكور خشبي" class="card-img w-full h-full object-cover"><div class="card-shine"></div><div class="card-overlay"><span class="card-tag text-gold-400 text-[9px] sm:text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full self-start w-fit border border-gold-500/20">ديكور خشبي</span><h3 class="card-title text-white font-bold text-xs sm:text-lg mt-1 sm:mt-1.5">تكسية جدران خشبية فاخرة</h3></div></div></div>
         </div>
-
         <div class="work-item show" data-category="wood-decor">
-          <div class="work-card bg-dark-800">
-            <div class="relative h-64 sm:h-72 overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=500&h=400&fit=crop&auto=format&q=80" alt="سقف خشبي مقسم في غرفة طعام فاخرة" class="card-img w-full h-full object-cover">
-              <div class="card-shine"></div>
-              <div class="card-overlay">
-                <span class="card-tag text-gold-400 text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-3 py-1 rounded-full self-start w-fit border border-gold-500/20">ديكور خشبي</span>
-                <h3 class="card-title text-white font-bold text-base sm:text-lg mt-2">أسقف خشبية مقسمة فاخرة</h3>
-              </div>
-            </div>
-          </div>
+          <div class="work-card bg-dark-800"><div class="relative h-44 sm:h-72 overflow-hidden"><img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=500&h=400&fit=crop&auto=format&q=80" alt="سقف خشبي" class="card-img w-full h-full object-cover"><div class="card-shine"></div><div class="card-overlay"><span class="card-tag text-gold-400 text-[9px] sm:text-[11px] font-semibold bg-gold-500/10 backdrop-blur-sm px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full self-start w-fit border border-gold-500/20">ديكور خشبي</span><h3 class="card-title text-white font-bold text-xs sm:text-lg mt-1 sm:mt-1.5">أسقف خشبية مقسمة فاخرة</h3></div></div></div>
         </div>
-
       </div>
     </div>
   </section>
 
   <!-- ========== خدماتنا ========== -->
-  <section id="services" class="py-20 sm:py-28 relative dot-pattern">
+  <section id="services" class="py-10 sm:py-24 relative dot-pattern">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-10 sm:mb-14">
-        <div class="flex items-center justify-center gap-3 mb-4 reveal"><div class="gold-bar"></div><span class="text-gold-400 text-xs font-semibold tracking-[.15em]">ماذا نقدم</span><div class="gold-bar"></div></div>
-        <h2 class="text-2xl sm:text-4xl font-black mb-4 reveal" style="transition-delay:.1s">خدماتنا <span class="text-gold-400">الشاملة</span></h2>
-        <p class="text-dark-300 text-sm sm:text-base max-w-2xl mx-auto reveal" style="transition-delay:.15s">نوفر مجموعة متكاملة من خدمات التشطيبات والديكورات الداخلية</p>
+      <div class="text-center mb-6 sm:mb-14">
+        <div class="flex items-center justify-center gap-3 mb-2 sm:mb-3 reveal"><div class="gold-bar"></div><span class="text-gold-400 text-[10px] sm:text-xs font-semibold tracking-[.15em]">ماذا نقدم</span><div class="gold-bar"></div></div>
+        <h2 class="text-2xl sm:text-4xl font-black mb-2 sm:mb-3 reveal" style="transition-delay:.1s">خدماتنا <span class="text-gold-400">الشاملة</span></h2>
+        <p class="text-dark-300 text-xs sm:text-base max-w-2xl mx-auto px-2 reveal" style="transition-delay:.15s">نوفر مجموعة متكاملة من خدمات التشطيبات والديكورات الداخلية</p>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         <div class="svc-card reveal" style="transition-delay:.1s">
-          <div class="svc-icon w-14 h-14 rounded-2xl bg-gold-500/10 flex items-center justify-center mb-5 text-gold-400"><svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg></div>
-          <h3 class="text-lg font-bold mb-3 text-dark-50">أبواب PVC</h3>
-          <p class="text-dark-300 text-sm leading-relaxed">أبواب داخلية وخارجية من مادة PVC عالية الجودة، مقاومة للرطوبة والحرارة بتصاميم متنوعة.</p>
+          <div class="svc-icon w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-gold-500/10 flex items-center justify-center mb-3 sm:mb-5 text-gold-400"><svg class="w-5 sm:w-7 h-5 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg></div>
+          <h3 class="text-sm sm:text-lg font-bold mb-1.5 sm:mb-3 text-dark-50">أبواب PVC</h3>
+          <p class="text-dark-300 text-xs sm:text-sm leading-relaxed">أبواب داخلية وخارجية من مادة PVC عالية الجودة، مقاومة للرطوبة والحرارة بتصاميم متنوعة.</p>
         </div>
         <div class="svc-card reveal" style="transition-delay:.15s">
-          <div class="svc-icon w-14 h-14 rounded-2xl bg-gold-500/10 flex items-center justify-center mb-5 text-gold-400"><svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4a2 2 0 01-2 2h-4a2 2 0 01-2-2zM8 7v12a2 2 0 002 2h4a2 2 0 002-2V7H8z"/></svg></div>
-          <h3 class="text-lg font-bold mb-3 text-dark-50">أسقف ساندوتش بانل</h3>
-          <p class="text-dark-300 text-sm leading-relaxed">أسقف عازلة للحرارة والصوت بتقنية الساندوتش بانل ميزانية للمباني التجارية والصناعية.</p>
+          <div class="svc-icon w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-gold-500/10 flex items-center justify-center mb-3 sm:mb-5 text-gold-400"><svg class="w-5 sm:w-7 h-5 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4a2 2 0 01-2 2h-4a2 2 0 01-2-2zM8 7v12a2 2 0 002 2h4a2 2 0 002-2V7H8z"/></svg></div>
+          <h3 class="text-sm sm:text-lg font-bold mb-1.5 sm:mb-3 text-dark-50">أسقف ساندوتش بانل</h3>
+          <p class="text-dark-300 text-xs sm:text-sm leading-relaxed">أسقف عازلة للحرارة والصوت بتقنية الساندوتش بانل للمباني التجارية والصناعية.</p>
         </div>
         <div class="svc-card reveal" style="transition-delay:.2s">
-          <div class="svc-icon w-14 h-14 rounded-2xl bg-gold-500/10 flex items-center justify-center mb-5 text-gold-400"><svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg></div>
-          <h3 class="text-lg font-bold mb-3 text-dark-50">جبس بورد</h3>
-          <p class="text-dark-300 text-sm leading-relaxed">أسقف وجدران جبس بورد بتصاميم عصرية وكلاسيكية بما في ذلك الأسقف المستعارة والفواصل.</p>
+          <div class="svc-icon w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-gold-500/10 flex items-center justify-center mb-3 sm:mb-5 text-gold-400"><svg class="w-5 sm:w-7 h-5 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg></div>
+          <h3 class="text-sm sm:text-lg font-bold mb-1.5 sm:mb-3 text-dark-50">جبس بورد</h3>
+          <p class="text-dark-300 text-xs sm:text-sm leading-relaxed">أسقف وجدران جبس بورد بتصاميم عصرية وكلاسيكية بما في ذلك الأسقف المستعارة والفواصل.</p>
         </div>
         <div class="svc-card reveal" style="transition-delay:.25s">
-          <div class="svc-icon w-14 h-14 rounded-2xl bg-gold-500/10 flex items-center justify-center mb-5 text-gold-400"><svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138z"/></svg></div>
-          <h3 class="text-lg font-bold mb-3 text-dark-50">بديل الجبس والخشب والرخام</h3>
-          <p class="text-dark-300 text-sm leading-relaxed">بدائل حديثة وعملية بأقل تكلفة وأعلى متانة ومقاومة للتآكل والتشقق.</p>
+          <div class="svc-icon w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-gold-500/10 flex items-center justify-center mb-3 sm:mb-5 text-gold-400"><svg class="w-5 sm:w-7 h-5 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138z"/></svg></div>
+          <h3 class="text-sm sm:text-lg font-bold mb-1.5 sm:mb-3 text-dark-50">بديل الجبس والخشب والرخام</h3>
+          <p class="text-dark-300 text-xs sm:text-sm leading-relaxed">بدائل حديثة وعملية بأقل تكلفة وأعلى متانة ومقاومة للتآكل والتشقق.</p>
         </div>
         <div class="svc-card reveal" style="transition-delay:.35s">
-          <div class="svc-icon w-14 h-14 rounded-2xl bg-gold-500/10 flex items-center justify-center mb-5 text-gold-400"><svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 012 2h1C9.716 21 3 14.284 3 6V5z"/></svg></div>
-          <h3 class="text-lg font-bold mb-3 text-dark-50">دهانات حائط وديكور خشبي</h3>
-          <p class="text-dark-300 text-sm leading-relaxed">دهانات ديكورية متنوعة بلمسات فنية مميزة وديكورات خشبية تضفي فخامة على المساحات.</p>
+          <div class="svc-icon w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-gold-500/10 flex items-center justify-center mb-3 sm:mb-5 text-gold-400"><svg class="w-5 sm:w-7 h-5 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></div>
+          <h3 class="text-sm sm:text-lg font-bold mb-1.5 sm:mb-3 text-dark-50">دهانات حائط وديكور خشبي</h3>
+          <p class="text-dark-300 text-xs sm:text-sm leading-relaxed">دهانات ديكورية متنوعة بلمسات فنية مميزة وديكورات خشبية تضفي فخامة على المساحات.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ========== لماذا نحن ========== -->
-  <section class="py-20 sm:py-28 bg-dark-950 relative overflow-hidden">
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gold-500/[.03] rounded-full blur-[100px]"></div>
+  <section class="py-10 sm:py-24 bg-dark-950 relative overflow-hidden">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] sm:w-[700px] sm:h-[700px] bg-gold-500/[.03] rounded-full blur-[100px]"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="text-center mb-10 sm:mb-14">
-        <div class="flex items-center justify-center gap-3 mb-4 reveal"><div class="gold-bar"></div><span class="text-gold-400 text-xs font-semibold tracking-[.15em]">مميزاتنا</span><div class="gold-bar"></div></div>
-        <h2 class="text-2xl sm:text-4xl font-black mb-4 reveal" style="transition-delay:.1s">لماذا تختار <span class="text-gold-400">جبسوم بورد الرياض</span></h2>
+      <div class="text-center mb-6 sm:mb-14">
+        <div class="flex items-center justify-center gap-3 mb-2 sm:mb-3 reveal"><div class="gold-bar"></div><span class="text-gold-400 text-[10px] sm:text-xs font-semibold tracking-[.15em]">مميزاتنا</span><div class="gold-bar"></div></div>
+        <h2 class="text-2xl sm:text-4xl font-black mb-2 sm:mb-3 reveal" style="transition-delay:.1s">لماذا تختار <span class="text-gold-400">جبسوم بورد الرياض</span></h2>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="text-center p-6 sm:p-7 rounded-2xl bg-dark-800/30 border border-white/[.04] hover:border-gold-500/15 transition-all duration-400 reveal" style="transition-delay:.1s">
-          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-500/15 to-gold-600/5 flex items-center justify-center mx-auto mb-5"><svg class="w-8 h-8 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
-          <h3 class="font-bold text-dark-50 mb-2">التزام بالمواعيد</h3>
-          <p class="text-dark-300 text-sm leading-relaxed">نلتزم بالجدول الزمني المتفق عليه دون تأخير</p>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+        <div class="text-center p-4 sm:p-7 rounded-2xl bg-dark-800/30 border border-white/[.04] hover:border-gold-500/15 transition-all duration-400 reveal" style="transition-delay:.1s">
+          <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-gold-500/15 to-gold-600/5 flex items-center justify-center mx-auto mb-3 sm:mb-4"><svg class="w-5 h-5 sm:w-7 sm:h-7 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+          <h3 class="font-bold text-dark-50 mb-1 text-xs sm:text-base">التزام بالمواعيد</h3>
+          <p class="text-dark-300 text-[10px] sm:text-sm leading-relaxed hidden sm:block">نلتزم بالجدول الزمني المتفق عليه دون تأخير</p>
         </div>
-        <div class="text-center p-6 sm:p-7 rounded-2xl bg-dark-800/30 border border-white/[.04] hover:border-gold-500/15 transition-all duration-400 reveal" style="transition-delay:.2s">
-          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-500/15 to-gold-600/5 flex items-center justify-center mx-auto mb-5"><svg class="w-8 h-8 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
-          <h3 class="font-bold text-dark-50 mb-2">ضمان شامل</h3>
-          <p class="text-dark-300 text-sm leading-relaxed">ضمان على جميع الأعمال يصل إلى 5 سنوات</p>
+        <div class="text-center p-4 sm:p-7 rounded-2xl bg-dark-800/30 border border-white/[.04] hover:border-gold-500/15 transition-all duration-400 reveal" style="transition-delay:.2s">
+          <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-gold-500/15 to-gold-600/5 flex items-center justify-center mx-auto mb-3 sm:mb-4"><svg class="w-5 h-5 sm:w-7 sm:h-7 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+          <h3 class="font-bold text-dark-50 mb-1 text-xs sm:text-base">ضمان شامل</h3>
+          <p class="text-dark-300 text-[10px] sm:text-sm leading-relaxed hidden sm:block">ضمان على جميع الأعمال يصل إلى 5 سنوات</p>
         </div>
-        <div class="text-center p-6 sm:p-7 rounded-2xl bg-dark-800/30 border border-white/[.04] hover:border-gold-500/15 transition-all duration-400 reveal" style="transition-delay:.3s">
-          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-500/15 to-gold-600/5 flex items-center justify-center mx-auto mb-5"><svg class="w-8 h-8 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div>
-          <h3 class="font-bold text-dark-50 mb-2">فريق محترف</h3>
-          <p class="text-dark-300 text-sm leading-relaxed">أكثر من 50 فني ومهندس متخصص</p>
+        <div class="text-center p-4 sm:p-7 rounded-2xl bg-dark-800/30 border border-white/[.04] hover:border-gold-500/15 transition-all duration-400 reveal" style="transition-delay:.3s">
+          <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-gold-500/15 to-gold-600/5 flex items-center justify-center mx-auto mb-3 sm:mb-4"><svg class="w-5 h-5 sm:w-7 sm:h-7 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div>
+          <h3 class="font-bold text-dark-50 mb-1 text-xs sm:text-base">فريق محترف</h3>
+          <p class="text-dark-300 text-[10px] sm:text-sm leading-relaxed hidden sm:block">أكثر من 50 فني ومهندس متخصص</p>
         </div>
-        <div class="text-center p-6 sm:p-7 rounded-2xl bg-dark-800/30 border border-white/[.04] hover:border-gold-500/15 transition-all duration-400 reveal" style="transition-delay:.4s">
-          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-500/15 to-gold-600/5 flex items-center justify-center mx-auto mb-5"><svg class="w-8 h-8 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
-          <h3 class="font-bold text-dark-50 mb-2">أسعار منافسة</h3>
-          <p class="text-dark-300 text-sm leading-relaxed">أفضل الأسعار مع الحفاظ على أعلى جودة</p>
+        <div class="text-center p-4 sm:p-7 rounded-2xl bg-dark-800/30 border border-white/[.04] hover:border-gold-500/15 transition-all duration-400 reveal" style="transition-delay:.4s">
+          <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-gold-500/15 to-gold-600/5 flex items-center justify-center mx-auto mb-3 sm:mb-4"><svg class="w-5 h-5 sm:w-7 sm:h-7 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+          <h3 class="font-bold text-dark-50 mb-1 text-xs sm:text-base">أسعار منافسة</h3>
+          <p class="text-dark-300 text-[10px] sm:text-sm leading-relaxed hidden sm:block">أفضل الأسعار مع الحفاظ على أعلى جودة</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ========== تواصل معنا ========== -->
-  <section id="contact" class="py-20 sm:py-28 relative dot-pattern">
+  <section id="contact" class="py-10 sm:py-24 relative dot-pattern">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-10 sm:mb-14">
-        <div class="flex items-center justify-center gap-3 mb-4 reveal"><div class="gold-bar"></div><span class="text-gold-400 text-xs font-semibold tracking-[.15em]">نحن هنا لخدمتك</span><div class="gold-bar"></div></div>
-        <h2 class="text-2xl sm:text-4xl font-black mb-4 reveal" style="transition-delay:.1s">تواصل <span class="text-gold-400">معنا</span></h2>
-        <p class="text-dark-300 text-sm sm:text-base max-w-2xl mx-auto reveal" style="transition-delay:.15s">تواصل معنا الآن للحصول على استشارة مجانية وعرض سعر مناسب لمشروعك</p>
+      <div class="text-center mb-6 sm:mb-14">
+        <div class="flex items-center justify-center gap-3 mb-2 sm:mb-3 reveal"><div class="gold-bar"></div><span class="text-gold-400 text-[10px] sm:text-xs font-semibold tracking-[.15em]">نحن هنا لمساعدتك</span><div class="gold-bar"></div></div>
+        <h2 class="text-2xl sm:text-4xl font-black mb-2 sm:mb-3 reveal" style="transition-delay:.1s">تواصل <span class="text-gold-400">معنا</span></h2>
+        <p class="text-dark-300 text-xs sm:text-base max-w-2xl mx-auto px-2 reveal" style="transition-delay:.15s">نسعد بتواصلكم معنا لمناقشة مشروعكم وتقديم أفضل الحلول</p>
       </div>
-      <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        <div class="lg:col-span-2 space-y-4 sm:space-y-5 reveal-r">
-          <div class="bg-dark-800/40 backdrop-blur-sm rounded-2xl p-5 sm:p-6 border border-white/[.04] flex items-start gap-4 hover:border-gold-500/15 transition-colors">
-            <div class="w-12 h-12 rounded-xl bg-gold-500/10 flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
-            <div><h3 class="font-bold text-dark-50 mb-1 text-sm">العنوان</h3><p class="text-dark-300 text-xs sm:text-sm">الرياض، المملكة العربية السعودية</p></div>
+
+      <div class="grid lg:grid-cols-5 gap-6 sm:gap-8">
+        <!-- معلومات الاتصال -->
+        <div class="lg:col-span-2 space-y-3 sm:space-y-4 reveal" style="transition-delay:.1s">
+          <div class="p-4 sm:p-5 rounded-2xl bg-dark-800/40 border border-white/[.04] flex items-start gap-3 sm:gap-4">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gold-500/10 flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-bold text-dark-50 text-sm sm:text-base mb-0.5">رقم الهاتف</h4>
+              <a href="tel:+966500000000" class="text-dark-200 text-xs sm:text-sm hover:text-gold-400 transition-colors" dir="ltr">+966 50 000 0000</a>
+            </div>
           </div>
-          <div class="bg-dark-800/40 backdrop-blur-sm rounded-2xl p-5 sm:p-6 border border-white/[.04] flex items-start gap-4 hover:border-gold-500/15 transition-colors">
-            <div class="w-12 h-12 rounded-xl bg-gold-500/10 flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 012 2h1C9.716 21 3 14.284 3 6V5z"/></svg></div>
-            <div><h3 class="font-bold text-dark-50 mb-1 text-sm">الهاتف</h3><p class="text-dark-300 text-xs sm:text-sm" dir="ltr">+966 50 000 0000</p><p class="text-dark-300 text-xs sm:text-sm" dir="ltr">+966 11 000 0000</p></div>
+          <div class="p-4 sm:p-5 rounded-2xl bg-dark-800/40 border border-white/[.04] flex items-start gap-3 sm:gap-4">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gold-500/10 flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-bold text-dark-50 text-sm sm:text-base mb-0.5">واتساب</h4>
+              <a href="https://wa.me/966500000000" target="_blank" class="text-dark-200 text-xs sm:text-sm hover:text-gold-400 transition-colors" dir="ltr">+966 50 000 0000</a>
+            </div>
           </div>
-          <div class="bg-dark-800/40 backdrop-blur-sm rounded-2xl p-5 sm:p-6 border border-white/[.04] flex items-start gap-4 hover:border-gold-500/15 transition-colors">
-            <div class="w-12 h-12 rounded-xl bg-gold-500/10 flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
-            <div><h3 class="font-bold text-dark-50 mb-1 text-sm">ساعات العمل</h3><p class="text-dark-300 text-xs sm:text-sm">السبت - الخميس: 8 صباحاً - 10 مساءً</p><p class="text-dark-300 text-xs sm:text-sm">الجمعة: 4 عصراً - 10 مساءً</p></div>
+          <div class="p-4 sm:p-5 rounded-2xl bg-dark-800/40 border border-white/[.04] flex items-start gap-3 sm:gap-4">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gold-500/10 flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-bold text-dark-50 text-sm sm:text-base mb-0.5">العنوان</h4>
+              <p class="text-dark-200 text-xs sm:text-sm">الرياض، المملكة العربية السعودية</p>
+            </div>
+          </div>
+          <div class="p-4 sm:p-5 rounded-2xl bg-dark-800/40 border border-white/[.04] flex items-start gap-3 sm:gap-4">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gold-500/10 flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-bold text-dark-50 text-sm sm:text-base mb-0.5">ساعات العمل</h4>
+              <p class="text-dark-200 text-xs sm:text-sm">السبت - الخميس: 8 ص - 10 م</p>
+            </div>
           </div>
         </div>
-        <div class="lg:col-span-3 reveal-l">
-          <form id="contactForm" class="bg-dark-800/40 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-white/[.04]">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+
+        <!-- نموذج التواصل -->
+        <div class="lg:col-span-3 reveal" style="transition-delay:.2s">
+          <form id="contactForm" class="p-5 sm:p-8 rounded-2xl bg-dark-800/40 border border-white/[.04] space-y-4 sm:space-y-5">
+            <div class="grid sm:grid-cols-2 gap-4 sm:gap-5">
               <div>
-                <label class="block text-dark-200 text-sm font-medium mb-2">الاسم الكامل</label>
-                <input type="text" id="nameInput" required class="w-full bg-dark-900/60 border border-dark-600/50 rounded-xl px-4 py-3.5 text-dark-50 placeholder-dark-400 focus:outline-none focus:border-gold-500/60 transition-colors text-sm" placeholder="أدخل اسمك">
-                <span class="err-text" id="nameErr">يرجى إدخال الاسم</span>
+                <label class="block text-dark-200 text-xs sm:text-sm font-medium mb-1.5">الاسم الكامل</label>
+                <input type="text" name="name" placeholder="أدخل اسمك" class="w-full bg-dark-900/60 border border-white/[.06] rounded-xl px-4 py-3 text-sm text-dark-50 placeholder-dark-500 focus:outline-none focus:border-gold-500/40 transition-colors">
+                <p class="err-text">يرجى إدخال الاسم</p>
               </div>
               <div>
-                <label class="block text-dark-200 text-sm font-medium mb-2">رقم الجوال</label>
-                <input type="tel" id="phoneInput" required class="w-full bg-dark-900/60 border border-dark-600/50 rounded-xl px-4 py-3.5 text-dark-50 placeholder-dark-400 focus:outline-none focus:border-gold-500/60 transition-colors text-sm" placeholder="05xxxxxxxx" dir="ltr">
-                <span class="err-text" id="phoneErr">يرجى إدخال رقم جوال صحيح</span>
+                <label class="block text-dark-200 text-xs sm:text-sm font-medium mb-1.5">رقم الجوال</label>
+                <input type="tel" name="phone" placeholder="05XXXXXXXX" dir="ltr" class="w-full bg-dark-900/60 border border-white/[.06] rounded-xl px-4 py-3 text-sm text-dark-50 placeholder-dark-500 focus:outline-none focus:border-gold-500/40 transition-colors text-left">
+                <p class="err-text">يرجى إدخال رقم الجوال</p>
               </div>
             </div>
-            <div class="mb-5">
-              <label class="block text-dark-200 text-sm font-medium mb-2">نوع الخدمة</label>
-              <select id="serviceSelect" required class="w-full bg-dark-900/60 border border-dark-600/50 rounded-xl px-4 py-3.5 text-dark-50 focus:outline-none focus:border-gold-500/60 transition-colors text-sm appearance-none cursor-pointer">
-                <option value="" disabled selected>اختر الخدمة المطلوبة</option>
-                <option value="pvc">أبواب PVC</option>
-                <option value="sandwich">أسقف ساندوتش بانل</option>
+            <div>
+              <label class="block text-dark-200 text-xs sm:text-sm font-medium mb-1.5">الخدمة المطلوبة</label>
+              <select name="service" class="w-full bg-dark-900/60 border border-white/[.06] rounded-xl px-4 py-3 text-sm text-dark-300 focus:outline-none focus:border-gold-500/40 transition-colors appearance-none cursor-pointer">
+                <option value="">اختر الخدمة</option>
                 <option value="gypsum">جبس بورد</option>
+                <option value="pvc">أبواب PVC</option>
+                <option value="sandwich">ساندوتش بانل</option>
                 <option value="cement">أسمنت بورد</option>
-                <option value="gypsum-alt">بديل الجبس</option>
-                <option value="wood-alt">بديل الخشب</option>
-                <option value="marble-alt">بديل الرخام</option>
-                <option value="paints">دهانات حائط</option>
-                <option value="wood-decor">ديكور خشبي</option>
+                <option value="alternatives">بدائل (جبس/خشب/رخام)</option>
+                <option value="paint">دهانات</option>
+                <option value="wood">ديكور خشبي</option>
                 <option value="other">أخرى</option>
               </select>
-              <span class="err-text" id="serviceErr">يرجى اختيار الخدمة</span>
             </div>
-            <div class="mb-7">
-              <label class="block text-dark-200 text-sm font-medium mb-2">تفاصيل المشروع</label>
-              <textarea id="msgInput" rows="5" required class="w-full bg-dark-900/60 border border-dark-600/50 rounded-xl px-4 py-3.5 text-dark-50 placeholder-dark-400 focus:outline-none focus:border-gold-500/60 transition-colors text-sm resize-none" placeholder="اكتب تفاصيل مشروعك هنا..."></textarea>
-              <span class="err-text" id="msgErr">يرجى كتابة تفاصيل المشروع</span>
+            <div>
+              <label class="block text-dark-200 text-xs sm:text-sm font-medium mb-1.5">تفاصيل المشروع</label>
+              <textarea name="message" rows="4" placeholder="اكتب تفاصيل مشروعك هنا..." class="w-full bg-dark-900/60 border border-white/[.06] rounded-xl px-4 py-3 text-sm text-dark-50 placeholder-dark-500 focus:outline-none focus:border-gold-500/40 transition-colors resize-none"></textarea>
             </div>
-            <button type="submit" class="cta-gold w-full py-3.5 sm:py-4 text-base sm:text-lg">إرسال الطلب</button>
+            <button type="submit" class="cta-gold w-full py-3.5 text-sm sm:text-base gap-2">
+              <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+              إرسال الطلب
+            </button>
           </form>
         </div>
       </div>
@@ -721,218 +736,291 @@
   </section>
 
   <!-- ========== الفوتر ========== -->
-  <footer class="bg-dark-950 footer-grad pt-16 sm:pt-24 pb-8 relative">
+  <footer class="footer-grad bg-dark-950 pt-10 sm:pt-20 pb-20 sm:pb-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-14">
-        <div class="lg:col-span-2">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center"><svg class="w-5 h-5 text-dark-900" fill="currentColor" viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg></div>
-            <span class="text-lg font-extrabold text-gold-400">جبسوم بورد الرياض</span>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-8 mb-10 sm:mb-16">
+        <div class="sm:col-span-2 lg:col-span-1">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center">
+              <svg class="w-4 h-4 text-dark-900" fill="currentColor" viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
+            </div>
+            <span class="text-gold-400 font-extrabold text-sm sm:text-base">جبسوم بورد الرياض</span>
           </div>
-          <p class="text-dark-300 text-sm leading-relaxed max-w-md mb-6">شركة رائدة في مجال الجبس بورد والديكورات الداخلية بالرياض. نقدم حلولاً متكاملة لتشطيبات الأسقف والجدران بأعلى معايير الجودة.</p>
-          <div class="flex items-center gap-3">
-            <a href="#" class="w-10 h-10 rounded-xl bg-dark-800/60 border border-white/[.05] flex items-center justify-center text-dark-300 hover:text-gold-400 hover:border-gold-500/30 transition-all"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
-            <a href="#" class="w-10 h-10 rounded-xl bg-dark-800/60 border border-white/[.05] flex items-center justify-center text-dark-300 hover:text-gold-400 hover:border-gold-500/30 transition-all"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
-            <a href="#" class="w-10 h-10 rounded-xl bg-dark-800/60 border border-white/[.05] flex items-center justify-center text-dark-300 hover:text-gold-400 hover:border-gold-500/30 transition-all"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+          <p class="text-dark-300 text-xs sm:text-sm leading-[1.8] mb-4 max-w-xs">شركة رائدة في مجال الجبس بورد والديكورات الداخلية بالرياض منذ أكثر من 15 عاماً.</p>
+          <div class="flex gap-3">
+            <a href="#" class="w-9 h-9 rounded-xl bg-dark-800 border border-white/[.04] flex items-center justify-center text-dark-300 hover:text-gold-400 hover:border-gold-500/20 transition-all">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-xl bg-dark-800 border border-white/[.04] flex items-center justify-center text-dark-300 hover:text-gold-400 hover:border-gold-500/20 transition-all">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-xl bg-dark-800 border border-white/[.04] flex items-center justify-center text-dark-300 hover:text-gold-400 hover:border-gold-500/20 transition-all">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
           </div>
         </div>
         <div>
-          <h3 class="text-dark-50 font-bold mb-5">روابط سريعة</h3>
-          <ul class="space-y-3">
-            <li><a href="#home" class="text-dark-300 hover:text-gold-400 transition-colors text-sm">الرئيسية</a></li>
-            <li><a href="#about" class="text-dark-300 hover:text-gold-400 transition-colors text-sm">من نحن</a></li>
-            <li><a href="#works" class="text-dark-300 hover:text-gold-400 transition-colors text-sm">أعمالنا</a></li>
-            <li><a href="#services" class="text-dark-300 hover:text-gold-400 transition-colors text-sm">خدماتنا</a></li>
-            <li><a href="#contact" class="text-dark-300 hover:text-gold-400 transition-colors text-sm">تواصل معنا</a></li>
+          <h4 class="font-bold text-dark-50 text-sm mb-4">روابط سريعة</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#home" class="text-dark-300 text-xs sm:text-sm hover:text-gold-400 transition-colors">الرئيسية</a></li>
+            <li><a href="#about" class="text-dark-300 text-xs sm:text-sm hover:text-gold-400 transition-colors">من نحن</a></li>
+            <li><a href="#works" class="text-dark-300 text-xs sm:text-sm hover:text-gold-400 transition-colors">أعمالنا</a></li>
+            <li><a href="#services" class="text-dark-300 text-xs sm:text-sm hover:text-gold-400 transition-colors">خدماتنا</a></li>
+            <li><a href="#contact" class="text-dark-300 text-xs sm:text-sm hover:text-gold-400 transition-colors">تواصل معنا</a></li>
           </ul>
         </div>
         <div>
-          <h3 class="text-dark-50 font-bold mb-5">خدماتنا</h3>
-          <ul class="space-y-3">
-            <li><a href="#works" class="text-dark-300 hover:text-gold-400 transition-colors text-sm">جبس بورد</a></li>
-            <li><a href="#works" class="text-dark-300 hover:text-gold-400 transition-colors text-sm">أبواب PVC</a></li>
-            <li><a href="#works" class="text-dark-300 hover:text-gold-400 transition-colors text-sm">ساندوتش بانل</a></li>
-            <li><a href="#works" class="text-dark-300 hover:text-gold-400 transition-colors text-sm">دهانات حائط</a></li>
-            <li><a href="#works" class="text-dark-300 hover:text-gold-400 transition-colors text-sm">ديكور خشبي</a></li>
+          <h4 class="font-bold text-dark-50 text-sm mb-4">خدماتنا</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#services" class="text-dark-300 text-xs sm:text-sm hover:text-gold-400 transition-colors">جبس بورد</a></li>
+            <li><a href="#services" class="text-dark-300 text-xs sm:text-sm hover:text-gold-400 transition-colors">أبواب PVC</a></li>
+            <li><a href="#services" class="text-dark-300 text-xs sm:text-sm hover:text-gold-400 transition-colors">ساندوتش بانل</a></li>
+            <li><a href="#services" class="text-dark-300 text-xs sm:text-sm hover:text-gold-400 transition-colors">أسمنت بورد</a></li>
+            <li><a href="#services" class="text-dark-300 text-xs sm:text-sm hover:text-gold-400 transition-colors">دهانات ديكورية</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-dark-50 text-sm mb-4">تواصل مباشر</h4>
+          <ul class="space-y-2.5">
+            <li><a href="tel:+966500000000" class="text-dark-300 text-xs sm:text-sm hover:text-gold-400 transition-colors flex items-center gap-2" dir="ltr"><svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>+966 50 000 0000</a></li>
+            <li><a href="https://wa.me/966500000000" target="_blank" class="text-dark-300 text-xs sm:text-sm hover:text-gold-400 transition-colors flex items-center gap-2" dir="ltr"><svg class="w-3.5 h-3.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>WhatsApp</a></li>
           </ul>
         </div>
       </div>
-      <div class="border-t border-white/[.04] pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p class="text-dark-500 text-sm">جميع الحقوق محفوظة لجبسوم بورد الرياض 2026</p>
-        <p class="text-dark-600 text-xs">تصميم وتطوير بأعلى المعايير</p>
+      <div class="border-t border-white/[.04] pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p class="text-dark-400 text-[10px] sm:text-xs text-center sm:text-right">© 2025 جبسوم بورد الرياض. جميع الحقوق محفوظة.</p>
+        <p class="text-dark-500 text-[10px] sm:text-xs">تصميم وتطوير باحترافية</p>
       </div>
     </div>
   </footer>
 
-  <!-- ========== الأزرار العائمة (دائرية بالكامل مع شادو مميز) ========== -->
-  <div class="floating-actions">
-    <!-- زر اتصال هاتفي -->
-    <a href="tel:+966500000000" class="call-float float-btn" aria-label="اتصل بنا">
-      <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 012 2h1C9.716 21 3 14.284 3 6V5z"/></svg>
-    </a>
-
-    <!-- زر واتساب -->
-    <a href="https://wa.me/966500000000" target="_blank" class="wa-float float-btn" aria-label="واتساب">
-      <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-    </a>
+  <!-- ========== Toast إشعار ========== -->
+  <div id="toast" class="toast-notif fixed bottom-24 sm:bottom-8 left-1/2 -translate-x-1/2 z-[9999] bg-dark-800/95 backdrop-blur-xl border border-gold-500/20 rounded-xl px-5 py-3.5 flex items-center gap-3 shadow-2xl">
+    <div class="w-8 h-8 rounded-full bg-gold-500/15 flex items-center justify-center flex-shrink-0">
+      <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+    </div>
+    <span id="toastMsg" class="text-dark-100 text-sm font-medium">تم إرسال طلبك بنجاح!</span>
   </div>
 
-  <!-- زر العودة للأعلى -->
-  <button id="topBtn" class="float-btn fixed bottom-6 right-6 z-40 w-12 h-12 bg-dark-800/90 backdrop-blur-sm border border-white/[.08] rounded-2xl flex items-center justify-center text-gold-400 hover:bg-gold-500 hover:text-dark-900 hover:border-gold-500 opacity-0 translate-y-4 pointer-events-none transition-all duration-300" aria-label="الأعلى">
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
-  </button>
-
-  <!-- Toast -->
-  <div id="toast" class="toast-notif fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-green-600 text-white px-7 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border border-green-500/30">
-    <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-    <span id="toastMsg" class="text-sm font-medium">تم إرسال طلبك بنجاح</span>
-  </div>
-
+  <!-- ========== JAVASCRIPT ========== -->
   <script>
-    /* ===== الجسيمات ===== */
-    (function(){
-      var c=document.getElementById('heroParticles');
-      for(var i=0;i<30;i++){
-        var p=document.createElement('div');
-        p.className='particle';
-        p.style.left=Math.random()*100+'%';
-        p.style.top=(50+Math.random()*50)+'%';
-        var s=1.5+Math.random()*2.5;
-        p.style.width=s+'px';p.style.height=s+'px';
-        p.style.background='rgba(240,173,40,'+(0.3+Math.random()*0.5)+')';
-        p.style.animationDuration=(6+Math.random()*12)+'s';
-        p.style.animationDelay=Math.random()*10+'s';
-        c.appendChild(p);
+  (function(){
+    'use strict';
+
+    // === عناصر DOM ===
+    const navbar = document.getElementById('navbar');
+    const menuBtn = document.getElementById('menuBtn');
+    const closeDrawer = document.getElementById('closeDrawer');
+    const drawer = document.getElementById('mobileDrawer');
+    const overlay = document.getElementById('drawerOverlay');
+    const menuLines = menuBtn.querySelectorAll('.menu-line');
+    const mobLinks = document.querySelectorAll('.mob-link');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const workItems = document.querySelectorAll('.work-item');
+    const contactForm = document.getElementById('contactForm');
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastMsg');
+    const floatingActions = document.getElementById('floatingActions');
+
+    // === النافبار عند التمرير ===
+    let lastScroll = 0;
+    window.addEventListener('scroll', function() {
+      const y = window.scrollY;
+      if (y > 50) {
+        navbar.classList.add('nav-scrolled');
+      } else {
+        navbar.classList.remove('nav-scrolled');
       }
-    })();
+      lastScroll = y;
+    }, { passive: true });
 
-    /* ===== النافبار ===== */
-    var nav=document.getElementById('navbar'),topBtn=document.getElementById('topBtn');
-    window.addEventListener('scroll',function(){
-      nav.classList.toggle('nav-scrolled',window.scrollY>60);
-      var show=window.scrollY>500;
-      topBtn.style.opacity=show?'1':'0';
-      topBtn.style.transform=show?'translateY(0)':'translateY(16px)';
-      topBtn.style.pointerEvents=show?'all':'none';
-    });
-    topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
-
-    /* ===== القائمة المتنقلة ===== */
-    var drawer=document.getElementById('mobileDrawer'),overlay=document.getElementById('drawerOverlay');
-    function openD(){drawer.classList.add('open');overlay.classList.remove('hidden');setTimeout(function(){overlay.style.opacity='1'},10);document.body.style.overflow='hidden'}
-    function closeD(){drawer.classList.remove('open');overlay.style.opacity='0';setTimeout(function(){overlay.classList.add('hidden')},300);document.body.style.overflow=''}
-    document.getElementById('menuBtn').addEventListener('click',openD);
-    document.getElementById('closeDrawer').addEventListener('click',closeD);
-    overlay.addEventListener('click',closeD);
-    document.querySelectorAll('.mob-link').forEach(function(l){l.addEventListener('click',closeD)});
-
-    /* ===== ظهور عند التمرير ===== */
-    function revealCheck(){
-      var els=document.querySelectorAll('.reveal,.reveal-r,.reveal-l');
-      var h=window.innerHeight;
-      els.forEach(function(el){if(el.getBoundingClientRect().top<h-60)el.classList.add('active')});
+    // === القائمة المتنقلة ===
+    function openDrawer() {
+      drawer.classList.add('open');
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => overlay.style.opacity = '1');
+      document.body.style.overflow = 'hidden';
+      menuLines[0].style.transform = 'rotate(45deg) translate(3px, 3px)';
+      menuLines[1].style.opacity = '0';
+      menuLines[2].style.transform = 'rotate(-45deg) translate(4px, -4px)';
+      menuLines[2].style.width = '24px';
     }
-    window.addEventListener('scroll',revealCheck);
-    window.addEventListener('load',revealCheck);
-
-    /* ===== العدادات ===== */
-    var counted=false;
-    function countUp(){
-      if(counted)return;
-      var c=document.querySelectorAll('.counter');
-      if(!c[0])return;
-      if(c[0].getBoundingClientRect().top>window.innerHeight-50)return;
-      counted=true;
-      c.forEach(function(el){
-        var t=+el.dataset.target,s=null;
-        (function anim(ts){
-          if(!s)s=ts;
-          var p=Math.min((ts-s)/2000,1);
-          el.textContent=Math.floor((1-Math.pow(1-p,3))*t);
-          if(p<1)requestAnimationFrame(anim);else el.textContent=t;
-        })(performance.now());
-      });
+    function closeDrawerFn() {
+      drawer.classList.remove('open');
+      overlay.style.opacity = '0';
+      setTimeout(() => overlay.classList.add('hidden'), 300);
+      document.body.style.overflow = '';
+      menuLines[0].style.transform = '';
+      menuLines[1].style.opacity = '';
+      menuLines[2].style.transform = '';
+      menuLines[2].style.width = '';
     }
-    window.addEventListener('scroll',countUp);
-    window.addEventListener('load',countUp);
+    menuBtn.addEventListener('click', openDrawer);
+    closeDrawer.addEventListener('click', closeDrawerFn);
+    overlay.addEventListener('click', closeDrawerFn);
+    mobLinks.forEach(link => link.addEventListener('click', closeDrawerFn));
 
-    /* ===== فلتر الأعمال ===== */
-    var fBtns=document.querySelectorAll('.filter-btn');
-    var wItems=document.querySelectorAll('.work-item');
-    fBtns.forEach(function(btn){
-      btn.addEventListener('click',function(){
-        fBtns.forEach(function(b){b.classList.remove('active')});
-        btn.classList.add('active');
-        var f=btn.dataset.filter;
-        wItems.forEach(function(item){
-          if(f==='all'||item.dataset.category===f){
-            item.classList.remove('hide');item.classList.add('show');item.style.display='';
-          }else{
-            item.classList.remove('show');item.classList.add('hide');
-            setTimeout(function(){if(item.classList.contains('hide'))item.style.display='none'},500);
+    // === إظهار/إخفاء الأزرار العائمة عند التمرير ===
+    let floatHidden = false;
+    function checkFloatVisibility() {
+      const scrollY = window.scrollY;
+      const windowH = window.innerHeight;
+      // إخفاء الأزرار في أعلى الصفحة (الـ hero) على الموبايل
+      if (window.innerWidth < 640) {
+        if (scrollY < windowH * 0.4 && !floatHidden) {
+          floatingActions.style.transform = 'translateY(120%)';
+          floatingActions.style.transition = 'transform .4s ease';
+          floatHidden = true;
+        } else if (scrollY >= windowH * 0.4 && floatHidden) {
+          floatingActions.style.transform = 'translateY(0)';
+          floatingActions.style.transition = 'transform .4s ease';
+          floatHidden = false;
+        }
+      } else {
+        floatingActions.style.transform = '';
+      }
+    }
+    window.addEventListener('scroll', checkFloatVisibility, { passive: true });
+    // على الديسكتوب أظهرها دائماً
+    if (window.innerWidth >= 640) {
+      floatingActions.style.transform = '';
+    } else {
+      floatingActions.style.transform = 'translateY(120%)';
+      floatHidden = true;
+    }
+
+    // === فلتر الأعمال ===
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const filter = this.dataset.filter;
+        workItems.forEach(item => {
+          if (filter === 'all' || item.dataset.category === filter) {
+            item.classList.remove('hide');
+            item.classList.add('show');
+            item.style.position = '';
+          } else {
+            item.classList.remove('show');
+            item.classList.add('hide');
           }
         });
       });
     });
 
-    /* ===== النموذج ===== */
-    var form=document.getElementById('contactForm');
-    var toastEl=document.getElementById('toast'),toastMsgEl=document.getElementById('toastMsg');
-    ['nameInput','phoneInput','serviceSelect','msgInput'].forEach(function(id){
-      var el=document.getElementById(id);
-      el.addEventListener('input',function(){clrErr(id)});
-      el.addEventListener('change',function(){clrErr(id)});
-    });
-    function clrErr(id){document.getElementById(id).classList.remove('field-err');var e=document.getElementById(id.replace('Input','Err').replace('Select','Err'));if(e)e.classList.remove('on')}
-    function setErr(iid,eid){document.getElementById(iid).classList.add('field-err');document.getElementById(eid).classList.add('on')}
-    form.addEventListener('submit',function(e){
-      e.preventDefault();var ok=true;
-      var n=document.getElementById('nameInput').value.trim();
-      var p=document.getElementById('phoneInput').value.trim();
-      var s=document.getElementById('serviceSelect').value;
-      var m=document.getElementById('msgInput').value.trim();
-      if(!n){setErr('nameInput','nameErr');ok=false}
-      if(!p||p.length<10){setErr('phoneInput','phoneErr');ok=false}
-      if(!s){setErr('serviceSelect','serviceErr');ok=false}
-      if(!m){setErr('msgInput','msgErr');ok=false}
-      if(!ok){showToast('يرجى ملء جميع الحقول المطلوبة',false);return}
-      var btn=form.querySelector('button[type="submit"]');
-      btn.disabled=true;btn.textContent='جاري الإرسال...';
-      setTimeout(function(){
-        showToast('تم إرسال طلبك بنجاح! سنتواصل معك قريباً',true);
-        form.reset();btn.disabled=false;btn.textContent='إرسال الطلب';
-      },1500);
-    });
-    function showToast(msg,ok){
-      toastMsgEl.textContent=msg;
-      toastEl.style.background=ok?'#16a34a':'#dc2626';
-      toastEl.style.borderColor=ok?'rgba(22,163,74,.3)':'rgba(220,38,38,.3)';
-      toastEl.classList.add('show');
-      setTimeout(function(){toastEl.classList.remove('show')},3500);
+    // === العداد ===
+    const counters = document.querySelectorAll('.counter');
+    let counted = false;
+    function animateCounters() {
+      counters.forEach(counter => {
+        const target = +counter.dataset.target;
+        const duration = 2000;
+        const step = target / (duration / 16);
+        let current = 0;
+        const update = () => {
+          current += step;
+          if (current < target) {
+            counter.textContent = Math.floor(current);
+            requestAnimationFrame(update);
+          } else {
+            counter.textContent = target;
+          }
+        };
+        update();
+      });
     }
 
-    /* ===== تمرير سلس ===== */
-    document.querySelectorAll('a[href^="#"]').forEach(function(a){
-      a.addEventListener('click',function(e){
-        var t=this.getAttribute('href');if(t==='#')return;
-        var el=document.querySelector(t);if(!el)return;
-        e.preventDefault();
-        window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-80,behavior:'smooth'});
+    // === Reveal on Scroll ===
+    const revealEls = document.querySelectorAll('.reveal, .reveal-r, .reveal-l');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          // تشغيل العداد عند ظهور الإحصائيات
+          if (!counted && entry.target.querySelector('.counter')) {
+            counted = true;
+            animateCounters();
+          }
+        }
       });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // === جسيمات البطل ===
+    const heroParticles = document.getElementById('heroParticles');
+    if (heroParticles && window.innerWidth > 640) {
+      for (let i = 0; i < 20; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 3 + 1;
+        p.style.cssText = `
+          width:${size}px;height:${size}px;
+          left:${Math.random()*100}%;
+          bottom:${Math.random()*30}%;
+          background:rgba(240,173,40,${Math.random()*.5+.2});
+          animation-duration:${Math.random()*8+6}s;
+          animation-delay:${Math.random()*5}s;
+        `;
+        heroParticles.appendChild(p);
+      }
+    }
+
+    // === نموذج التواصل ===
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+      const nameInput = this.querySelector('[name="name"]');
+      const phoneInput = this.querySelector('[name="phone"]');
+
+      // إعادة تعيين الأخطاء
+      this.querySelectorAll('.field-err').forEach(f => f.classList.remove('field-err'));
+      this.querySelectorAll('.err-text').forEach(t => t.classList.remove('on'));
+
+      if (!nameInput.value.trim()) {
+        nameInput.classList.add('field-err');
+        nameInput.nextElementSibling.classList.add('on');
+        valid = false;
+      }
+      if (!phoneInput.value.trim() || phoneInput.value.trim().length < 10) {
+        phoneInput.classList.add('field-err');
+        phoneInput.nextElementSibling.classList.add('on');
+        valid = false;
+      }
+
+      if (valid) {
+        showToast('تم إرسال طلبك بنجاح! سنتواصل معك قريباً');
+        this.reset();
+      }
     });
 
-    /* ===== الرابط النشط ===== */
-    var secs=document.querySelectorAll('section[id]'),nLinks=document.querySelectorAll('.nav-link');
-    window.addEventListener('scroll',function(){
-      var y=window.scrollY+120;
-      secs.forEach(function(s){
-        if(y>=s.offsetTop&&y<s.offsetTop+s.offsetHeight){
-          nLinks.forEach(function(l){
-            l.classList.toggle('text-gold-400',l.getAttribute('href')==='#'+s.id);
+    // === Toast ===
+    function showToast(msg) {
+      toastMsg.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4000);
+    }
+
+    // === Active nav link highlight ===
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navLinks.forEach(link => {
+            link.classList.remove('text-gold-400');
+            link.classList.add('text-dark-100');
+            if (link.getAttribute('href') === '#' + id) {
+              link.classList.add('text-gold-400');
+              link.classList.remove('text-dark-100');
+            }
           });
         }
       });
-    });
+    }, { threshold: 0.3, rootMargin: '-80px 0px -40% 0px' });
+    sections.forEach(sec => navObserver.observe(sec));
+
+  })();
   </script>
 </body>
 </html>
